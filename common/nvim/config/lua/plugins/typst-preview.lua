@@ -1,5 +1,4 @@
 return {
-  -- TODO: tinymist dependency
   "chomosuke/typst-preview.nvim",
   ft = "typst",
   version = "1.*",
