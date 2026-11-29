@@ -12,7 +12,6 @@ in
   home.packages = with pkgs; [ xre ];
   xdg.configFile."television/cable".source = ./cable;
 
-  # TODO: pi+tmux tv cable
   programs.television = {
     enable = true;
     enableZshIntegration = true;

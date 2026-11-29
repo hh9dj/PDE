@@ -3,19 +3,7 @@ return {
   event = "VeryLazy",
   -- change base revision for diff picker
 
-  opts = {
-    -- TODO: fix on_attach leak
-    on_attach = function()
-      vim.api.nvim_create_autocmd("FileType", {
-        pattern = "gitsigns-blame",
-        callback = function(event)
-          local buf = event.buf
-          vim.keymap.set("n", "q", "<cmd>close<CR>", { buffer = buf, silent = true })
-          vim.keymap.set("n", "<Esc>", "<cmd>close<CR>", { buffer = buf, silent = true })
-        end,
-      })
-    end,
-  },
+  opts = {},
   keys = {
     {
       "<leader>gab",
