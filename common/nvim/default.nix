@@ -14,6 +14,8 @@ in
     sideloadInitLua = true;
     defaultEditor = true;
     extraPackages = with pkgs; [
+      bash-language-server
+      beautysh
       biome
       clang-tools
       deno
@@ -37,6 +39,7 @@ in
       nixfmt
       nodejs
       prettierd
+      shfmt
       statix
       stylua
       taplo
