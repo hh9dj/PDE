@@ -121,7 +121,7 @@ return {
     {
       "<leader>st",
       function()
-        Snacks.picker.grep({ search = [[\b(TODO|NOTE)\b]], live = false })
+        Snacks.picker.grep({ search = [[\b(TODO|NOTE):]], live = false })
       end,
       desc = "[S]earch [T]odo/Note",
     },
