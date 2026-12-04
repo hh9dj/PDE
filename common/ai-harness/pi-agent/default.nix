@@ -17,9 +17,9 @@
   programs.pi-coding-agent = {
     enable = true;
     package = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.pi;
-    extraPackages = [
-      pkgs.nodejs
-      pkgs.rtk
+    extraPackages = with pkgs; [
+      nodejs
+      rtk
     ];
     settings = {
       defaultProvider = "antigravity";
@@ -31,7 +31,6 @@
         "npm:@narumitw/pi-tool"
         "npm:pi-context-view"
         "npm:pi-zentui"
-        "npm:pi-antigravity"
 
         {
           source = "git:github.com/hh9dj/pi-agent-extensions";
