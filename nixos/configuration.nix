@@ -19,6 +19,14 @@
     nix-ld.enable = true;
     localsend.enable = true;
     zsh.enable = true;
+    nh = {
+      enable = true;
+      clean = {
+        enable = true;
+        dates = "daily";
+        extraArgs = "--keep 3 --keep-one";
+      };
+    };
   };
   services = {
     avahi = {
