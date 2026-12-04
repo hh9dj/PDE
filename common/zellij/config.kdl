@@ -1,18 +1,22 @@
-// Minimal Zellij config. Mirrors common/tmux/tmux.conf.
-// Install: see windows/README.md (copy to %USERPROFILE%\.config\zellij and set ZELLIJ_CONFIG_DIR).
+// Minimal Zellij config. Mirrors common/tmux/tmux.conf. Shared by Windows and Nix.
+// Windows: windows/zellij/setup.ps1 copies it (see windows/README.md). It replaces zsh with pwsh. Nix: default.nix.
 // One external plugin: zellij-attention (background, no pane). It adds an icon to the tab name
 // when gemini waits or is done (hooks: windows/gemini/hooks.json). zellij downloads it from the URL and caches it.
 
 // SETTINGS
-default_shell "pwsh"
+default_shell "zsh"
 default_mode "locked"
 default_layout "compact"
-theme "catppuccin-latte"
+// catppuccin-latte with a red active pane frame (see THEMES)
+theme "pde-latte"
 // tmux-like: sessions live only while the server runs. No resurrectable sessions.
 session_serialization false
 pane_viewport_serialization false
 mouse_mode true
-pane_frames false
+// "titles" style: no frame when a tab has a single pane. With a split, a title line and
+// separator per pane; the focused pane's ones use frame_selected (red).
+pane_frames true
+pane_frame_style "titles"
 simplified_ui true
 scroll_buffer_size 100000
 scrollback_editor "nvim"
@@ -33,6 +37,130 @@ load_plugins {
     "https://github.com/KiryuuLight/zellij-attention/releases/download/v0.3.1/zellij-attention.wasm" {
         waiting_icon "⏳"
         completed_icon "✅"
+    }
+}
+
+// THEMES
+// Copy of the built-in catppuccin-latte (zellij v0.45.1, zellij-utils/assets/themes/catppuccin-latte.kdl).
+// Only change: frame_selected base green -> red. zellij needs every component of a custom theme.
+themes {
+    pde-latte {
+        text_unselected {
+            base 76 79 105
+            background 220 224 232
+            emphasis_0 254 100 11
+            emphasis_1 4 165 229
+            emphasis_2 64 160 43
+            emphasis_3 210 15 57
+        }
+        text_selected {
+            base 76 79 105
+            background 172 176 190
+            emphasis_0 254 100 11
+            emphasis_1 4 165 229
+            emphasis_2 64 160 43
+            emphasis_3 234 118 203
+        }
+        ribbon_selected {
+            base 220 224 232
+            background 64 160 43
+            emphasis_0 210 15 57
+            emphasis_1 254 100 11
+            emphasis_2 234 118 203
+            emphasis_3 30 102 245
+        }
+        ribbon_unselected {
+            base 220 224 232
+            background 92 95 119
+            emphasis_0 234 118 203
+            emphasis_1 76 79 105
+            emphasis_2 30 102 245
+            emphasis_3 234 118 203
+        }
+        table_title {
+            base 64 160 43
+            background 0
+            emphasis_0 254 100 11
+            emphasis_1 4 165 229
+            emphasis_2 64 160 43
+            emphasis_3 234 118 203
+        }
+        table_cell_selected {
+            base 76 79 105
+            background 172 176 190
+            emphasis_0 254 100 11
+            emphasis_1 4 165 229
+            emphasis_2 64 160 43
+            emphasis_3 234 118 203
+        }
+        table_cell_unselected {
+            base 76 79 105
+            background 220 224 232
+            emphasis_0 254 100 11
+            emphasis_1 4 165 229
+            emphasis_2 64 160 43
+            emphasis_3 234 118 203
+        }
+        list_selected {
+            base 76 79 105
+            background 172 176 190
+            emphasis_0 254 100 11
+            emphasis_1 4 165 229
+            emphasis_2 64 160 43
+            emphasis_3 234 118 203
+        }
+        list_unselected {
+            base 76 79 105
+            background 220 224 232
+            emphasis_0 254 100 11
+            emphasis_1 4 165 229
+            emphasis_2 64 160 43
+            emphasis_3 234 118 203
+        }
+        frame_selected {
+            base 210 15 57
+            background 0
+            emphasis_0 254 100 11
+            emphasis_1 4 165 229
+            emphasis_2 234 118 203
+            emphasis_3 0
+        }
+        frame_highlight {
+            base 254 100 11
+            background 0
+            emphasis_0 210 15 57
+            emphasis_1 136 57 239
+            emphasis_2 254 100 11
+            emphasis_3 254 100 11
+        }
+        exit_code_success {
+            base 64 160 43
+            background 0
+            emphasis_0 4 165 229
+            emphasis_1 220 224 232
+            emphasis_2 234 118 203
+            emphasis_3 30 102 245
+        }
+        exit_code_error {
+            base 210 15 57
+            background 0
+            emphasis_0 223 142 29
+            emphasis_1 0
+            emphasis_2 0
+            emphasis_3 0
+        }
+        multiplayer_user_colors {
+            player_1 234 118 203
+            player_2 30 102 245
+            player_3 0
+            player_4 223 142 29
+            player_5 4 165 229
+            player_6 0
+            player_7 210 15 57
+            player_8 0
+            player_9 0
+            player_10 0
+        }
     }
 }
 

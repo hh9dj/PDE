@@ -52,7 +52,7 @@ Update: `pde_pull`, then `setup_all`. List the commands: `setup_list`.
 - Desktop: `glazewm`, `yasb`, `flow-launcher`.
 - Clipboard history: `Win+V`.
 
-Shared with NixOS (source in `common/`): `nvim`, `gemini` (instructions and skills).
+Shared with NixOS (source in `common/`): `nvim`, `zellij` (config), `gemini` (instructions and skills).
 
 ## Config locations
 
@@ -150,7 +150,7 @@ Prompt. Mirrors `common/starship/default.nix`.
 tmux replacement with the same prefix and keys as `common/tmux/tmux.conf`.
 
 - Dependencies: `zellij`, `pwsh` 7, `nvim` (scrollback editor), `tv` (`Ctrl a`, `s` and `tv zellij-sessions`).
-- `setup_zellij`: copies `zellij\config.kdl` and `layouts\` to `~\.config\zellij` (the profile sets `ZELLIJ_CONFIG_DIR`). Check: `zellij setup --check`.
+- `setup_zellij`: copies `common\zellij\config.kdl` (shared with NixOS) and `zellij\layouts\` to `~\.config\zellij` (the profile sets `ZELLIJ_CONFIG_DIR`). Check: `zellij setup --check`.
 - Tab notifications: plugin [zellij-attention](https://github.com/KiryuuLight/zellij-attention) v0.3.1 (background, no pane, `load_plugins` in `config.kdl`).
   - zellij downloads it from the pinned release URL in `config.kdl` on the first start and caches it. Behind the proxy, zellij needs `HTTPS_PROXY` in its environment (set it as a user variable if zellij starts outside the profile). Errors are in the zellij log.
   - `setup_zellij` copies `zellij\attention.ps1` to `~\.config\zellij`. The gemini hooks call it (see gemini). The tab name gets `⏳` (gemini waits for a tool approval) or `✅` (gemini is done). Focusing the pane clears it. No icon for the pane that has focus.
@@ -171,7 +171,7 @@ tmux replacement with the same prefix and keys as `common/tmux/tmux.conf`.
   - `dots`: `cwd "~/PDE"`. Tabs `editor` (nvim), `shell-prompt`, `coding-agent` (gemini), bar at the bottom. nvim and gemini run in `pwsh -NoExit`: quitting them leaves a shell in the pane.
   - `template`: same tabs, `cwd "~"`. Copy it to `<name>.kdl` and set `cwd` for a new project.
 - Defaults changed:
-  - Theme `catppuccin-latte`. `session_serialization false`, `pane_viewport_serialization false` (no resurrectable sessions).
+  - Theme `pde-latte` (`catppuccin-latte` with a red active pane frame). Pane frames show only when a tab has more than one pane. `session_serialization false`, `pane_viewport_serialization false` (no resurrectable sessions).
   - `default_shell "pwsh"`, `default_mode "locked"`, `default_layout "compact"`, `keybinds clear-defaults=true`.
   - `pane_frames false`, `simplified_ui true`, `scroll_buffer_size 100000`, `on_force_close "detach"`, no tips or release notes.
 

@@ -36,6 +36,7 @@
         ./tmux
         ./workmux
         ./yazi
+        ./zellij
         ./zsh
       ];
 
