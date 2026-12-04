@@ -199,8 +199,8 @@ Config source: `common/nvim/config` (shared with NixOS).
 - Dependencies: `nvim` 0.12+, `git`, `rg`, `fd`, `make`, `deno`, `zig`, `tree-sitter` (scoop, `install.ps1`).
 - Tools, language servers, formatters, and linters (`mise\pde.toml`, needs `node` for npm packages):
   - tools: `deno`, `tree-sitter`, `just`.
-  - language servers: `lua-language-server`, `just-lsp`, `harper-ls`, `tinymist`, `ruff`, `marksman`, `taplo`, `bash-language-server`, `dockerfile-language-server-nodejs`, `pyright`, `typescript`, `@typescript/native-preview` (`tsgo`), `@vue/language-server`, `vscode-langservers-extracted`, `yaml-language-server`, `biome`.
-  - formatters and linters: `stylua`, `shfmt`, `yamlfmt`, `gofumpt`, `kdlfmt`, `prettierd`, `clang-format`, `dockerfmt`, `eslint_d`.
+  - language servers: `lua-language-server`, `just-lsp`, `harper-ls`, `tinymist`, `ruff`, `marksman`, `taplo`, `bash-language-server`, `dockerfile-language-server-nodejs`, `pyright`, `typescript`, `@typescript/native-preview` (`tsgo`), `@vue/language-server`, `vscode-langservers-extracted`, `yaml-language-server`, `postgres-language-server`, `biome`.
+  - formatters and linters: `stylua`, `shfmt`, `yamlfmt`, `sqruff` (also the SQL language server), `gofumpt`, `kdlfmt`, `prettierd`, `clang-format`, `dockerfmt`, `eslint_d`.
   - omitted (Nix-only or require Go/Python/Rust toolchains): `nixd`, `nixfmt`, `statix`, `gopls`, `golines`, `goimports`, `asmfmt`, `beautysh`, `prettypst`, `rustfmt`.
 - Every server listed in `lua/plugins/lsp-config.lua` must be installed. A missing one shows an error when you open its file type.
 - Setup:
