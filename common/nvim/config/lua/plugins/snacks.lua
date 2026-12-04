@@ -91,7 +91,7 @@ return {
       desc = "Goto Implementation",
     },
     {
-      "<leader>sd",
+      "<leader>dd",
       function()
         Snacks.picker.diagnostics_buffer()
       end,
