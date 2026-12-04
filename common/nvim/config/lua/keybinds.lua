@@ -24,7 +24,7 @@ end, { desc = "Switch to recent buffer" })
 map("x", "<", "<gv", { desc = "Indent left and reselect" })
 map("x", ">", ">gv", { desc = "Indent right and reselect" })
 
-map("n", "<leader>od", function()
+map("n", "<leader>do", function()
   vim.diagnostic.open_float(nil, {
     format = function(diagnostic)
       return string.format("%s [%s]", diagnostic.message, diagnostic.source or "unknown source")
@@ -32,7 +32,7 @@ map("n", "<leader>od", function()
   })
 end, { desc = "[O]pen [D]iagnostics" })
 
-map("n", "<leader>cd", function()
+map("n", "<leader>dc", function()
   local cursor = vim.api.nvim_win_get_cursor(0)
   local lnum = cursor[1] - 1 -- 0-indexed
   local diagnostics = vim.diagnostic.get(0, { lnum = lnum })
@@ -50,13 +50,13 @@ map("n", "<leader>cd", function()
   vim.notify("Copied " .. #diagnostics .. " diagnostic(s)")
 end, { desc = "[C]opy line [D]iagnostics" })
 
-map("n", "<leader>nd", function()
+map("n", "<leader>dn", function()
   vim.diagnostic.jump({ count = 1 })
-end, { desc = "[N]ext [D]iagnostic" })
+end, { desc = "[D]iagnostic [N]ext" })
 
-map("n", "<leader>pd", function()
+map("n", "<leader>dp", function()
   vim.diagnostic.jump({ count = -1 })
-end, { desc = "[P]revious [D]iagnostic" })
+end, { desc = "[D]iagnostic [P]revious" })
 
 map("n", "<leader>cp", function()
   local file_path = vim.fn.fnamemodify(vim.fn.expand("%"), ":~:.")

@@ -14,14 +14,6 @@ return {
       desc = "Flash",
     },
     {
-      "r",
-      mode = { "o", "x" },
-      function()
-        require("flash").treesitter_search()
-      end,
-      desc = "Treesitter Search",
-    },
-    {
       "<c-space>",
       mode = { "n", "o", "x" },
       function()

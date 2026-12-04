@@ -26,25 +26,4 @@ return {
       n_lines = 20,
     })
   end,
-
-  keys = {
-    {
-      "<leader>fe",
-      function()
-        if not MiniFiles.close() then
-          MiniFiles.open()
-        end
-      end,
-      desc = "Open MiniFiles",
-    },
-    {
-      "<Esc>",
-      function()
-        if not MiniFiles.close() then
-          vim.cmd(":nohlsearch")
-        end
-      end,
-      desc = "Close MiniFiles",
-    },
-  },
 }

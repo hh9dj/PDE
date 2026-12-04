@@ -9,7 +9,7 @@ return {
       desc = "[F]ormatters [I]nfo",
     },
     {
-      "<leader>gg",
+      "<leader>fm",
       function()
         require("conform").format()
       end,

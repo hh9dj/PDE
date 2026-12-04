@@ -6,60 +6,32 @@ return {
   opts = {},
   keys = {
     {
-      "<leader>gab",
-      function()
-        require("gitsigns").stage_buffer()
-      end,
-      desc = "[G]it [F]ile [S]tage",
-    },
-    {
-      "<leader>gah",
-      function()
-        require("gitsigns").stage_hunk()
-      end,
-      desc = "[G]it [H]unk [S]tage",
-    },
-    {
-      "<leader>gbl",
+      "<leader>gb",
       function()
         require("gitsigns").blame_line()
       end,
-      desc = "[G]it [B]lame [L]ine",
+      desc = "[G]it [B]lame line",
     },
     {
-      "<leader>gbb",
-      function()
-        require("gitsigns").blame()
-      end,
-      desc = "[G]it [B]lame [B]uffer",
-    },
-    {
-      "<leader>gpD",
+      "<leader>gh",
       function()
         require("gitsigns").preview_hunk()
       end,
-      desc = "[G]it [P]review [D]iff",
+      desc = "[G]it [H]unk preview diff",
     },
     {
-      "<leader>gpd",
-      function()
-        require("gitsigns").preview_hunk_inline()
-      end,
-      desc = "[G]it [P]review [D]iff Inline",
-    },
-    {
-      "<leader>nh",
+      "<leader>gn",
       function()
         require("gitsigns").nav_hunk("next")
       end,
-      desc = "[N]ext git [H]unk",
+      desc = "[G]it [N]ext hunk",
     },
     {
-      "<leader>ph",
+      "<leader>gp",
       function()
         require("gitsigns").nav_hunk("prev")
       end,
-      desc = "[P]revious git [H]unk",
+      desc = "[G]it [P]revious hunk",
     },
   },
 }

@@ -137,14 +137,14 @@ return {
       function()
         Snacks.picker.files({ cwd = "~/PDE" })
       end,
-      desc = "Find Config File",
+      desc = "[F]ind [D]otfiles ",
     },
     {
       "<leader>fc",
       function()
         Snacks.picker.files({ cwd = vim.fn.stdpath("config") })
       end,
-      desc = "Find Config File",
+      desc = "[F]ind [C]onfig File",
     },
     {
       "<leader>ff",
@@ -154,53 +154,11 @@ return {
       desc = "Find Files",
     },
     {
-      "<leader>fG",
-      function()
-        Snacks.picker.git_files()
-      end,
-      desc = "Find Git Files",
-    },
-    {
       "<leader>fr",
       function()
         Snacks.picker.recent({ filter = { cwd = true } })
       end,
       desc = "Find Recent",
-    },
-    {
-      "<leader>fp",
-      function()
-        Snacks.picker.projects()
-      end,
-      desc = "Find Projects",
-    },
-    {
-      "<leader>gs",
-      function()
-        Snacks.picker.git_status()
-      end,
-      desc = "Git Status Picker",
-    },
-    {
-      "<leader>gd",
-      function()
-        Snacks.picker.git_diff()
-      end,
-      desc = "Git Diff Picker",
-    },
-    {
-      "<leader>s/",
-      function()
-        Snacks.picker.search_history()
-      end,
-      desc = "Search History",
-    },
-    {
-      "<leader>sa",
-      function()
-        Snacks.picker.autocmds()
-      end,
-      desc = "Autocmds",
     },
     {
       "<leader>sh",
@@ -257,14 +215,6 @@ return {
         Snacks.bufdelete()
       end,
       desc = "Delete current Buffer",
-    },
-    {
-      "<leader>go",
-      function()
-        Snacks.gitbrowse()
-      end,
-      desc = "[G]it [O]pen File in Repo",
-      mode = { "n", "v" },
     },
     {
       "<leader>tt",
