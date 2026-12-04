@@ -171,7 +171,7 @@ tmux replacement with the same prefix and keys as `common/tmux/tmux.conf`.
   - `dots`: `cwd "~/PDE"`. Tabs `editor` (nvim), `shell-prompt`, `coding-agent` (gemini), bar at the bottom. nvim and gemini run in `pwsh -NoExit`: quitting them leaves a shell in the pane.
   - `template`: same tabs, `cwd "~"`. Copy it to `<name>.kdl` and set `cwd` for a new project.
 - Defaults changed:
-  - Theme `pde-latte` (`catppuccin-latte` with a red active pane frame). Pane frames show only when a tab has more than one pane. `session_serialization false`, `pane_viewport_serialization false` (no resurrectable sessions).
+  - Theme `pde-latte` (`catppuccin-latte` with grey pane frames). Full pane frames (4 borders); the focused pane's frame is dark grey, the others very light grey. `session_serialization false`, `pane_viewport_serialization false` (no resurrectable sessions).
   - `default_shell "pwsh"`, `default_mode "locked"`, `default_layout "compact"`, `keybinds clear-defaults=true`.
   - `pane_frames false`, `simplified_ui true`, `scroll_buffer_size 100000`, `on_force_close "detach"`, no tips or release notes.
 
