@@ -32,6 +32,7 @@ in
       marksman
       harper
       typescript
+      postgres-language-server
       pyright
       ruff
       lua-language-server
@@ -40,6 +41,7 @@ in
       nodejs
       prettierd
       shfmt
+      sqruff
       statix
       stylua
       taplo

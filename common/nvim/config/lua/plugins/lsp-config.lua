@@ -35,6 +35,8 @@ return {
       "taplo",
       "dockerls",
       "vue_ls",
+      "sqruff",
+      "postgres_lsp",
     }) do
       vim.lsp.enable(server)
     end

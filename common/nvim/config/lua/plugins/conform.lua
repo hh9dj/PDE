@@ -44,6 +44,7 @@ return {
       kdl = { "kdlfmt" },
       dockerfile = { "dockerfmt" },
       just = { "just" },
+      sql = { "sqruff" },
     },
     formatters = {
       rustfmt = { command = "rustfmt", stdin = true },
