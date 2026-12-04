@@ -119,6 +119,13 @@ return {
       desc = "Grep",
     },
     {
+      "<leader>st",
+      function()
+        Snacks.picker.grep({ search = [[\b(TODO|NOTE)\b]], live = false })
+      end,
+      desc = "[S]earch [T]odo/Note",
+    },
+    {
       "<leader>:",
       function()
         Snacks.picker.command_history()
