@@ -36,11 +36,7 @@ end
 
 function M.staged_color()
   return {
-    fg = require("lualine.utils.utils").extract_color_from_hllist(
-      "fg",
-      { "LuaLineDiffAdd", "GitSignsAdd", "DiffAdd" },
-      "#90ee90"
-    ),
+    fg = require("lualine.utils.utils").extract_color_from_hllist("fg", { "LuaLineDiffAdd", "GitSignsAdd", "DiffAdd" }, "#90ee90"),
   }
 end
 
@@ -48,9 +44,7 @@ function M.setup(lualine)
   local group = vim.api.nvim_create_augroup("lualine-git-status", { clear = true })
 
   local function refresh_statusline()
-    vim.schedule(function()
-      lualine.refresh({ place = { "statusline" } })
-    end)
+    vim.schedule(function() lualine.refresh({ place = { "statusline" } }) end)
   end
 
   local function sync_staged(bufnr, bcache)
@@ -74,9 +68,7 @@ function M.setup(lualine)
       staged_by_buf[bufnr] = is_fully_staged(bufnr, bcache)
     end
 
-    manager.on_update(function(ctx)
-      sync_staged(ctx.bufnr, ctx.bcache)
-    end)
+    manager.on_update(function(ctx) sync_staged(ctx.bufnr, ctx.bcache) end)
 
     manager.on_detach(function(bufnr)
       if staged_by_buf[bufnr] ~= nil then
@@ -97,9 +89,7 @@ function M.setup(lualine)
 
   vim.api.nvim_create_autocmd("BufWipeout", {
     group = group,
-    callback = function(ev)
-      staged_by_buf[ev.buf] = nil
-    end,
+    callback = function(ev) staged_by_buf[ev.buf] = nil end,
   })
 end
 

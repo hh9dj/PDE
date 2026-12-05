@@ -4,16 +4,12 @@ return {
   keys = {
     {
       "<leader>lsr",
-      function()
-        vim.cmd("lsp restart")
-      end,
+      function() vim.cmd("lsp restart") end,
       desc = "[L]SP [R]estart",
     },
     {
       "<leader>lsh",
-      function()
-        vim.cmd("checkhealth vim.lsp")
-      end,
+      function() vim.cmd("checkhealth vim.lsp") end,
       desc = "[L]SP [H]ealth",
     },
   },
@@ -43,8 +39,8 @@ return {
 
     vim.api.nvim_create_autocmd("LspAttach", {
       callback = function()
-        vim.keymap.set("n", "<leader>lcr", vim.lsp.buf.rename, { buffer = 0 })
-        vim.keymap.set("n", "<leader>lca", vim.lsp.buf.code_action, { buffer = 0 })
+        vim.keymap.set("n", "<leader>lcr", vim.lsp.buf.rename, { buffer = 0, desc = "[L]SP [C]ode [R]ename" })
+        vim.keymap.set("n", "<leader>lca", vim.lsp.buf.code_action, { buffer = 0, desc = "[L]SP [C]ode [A]ction" })
       end,
     })
   end,

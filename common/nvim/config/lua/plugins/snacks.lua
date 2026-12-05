@@ -34,214 +34,154 @@ return {
   keys = {
     {
       "<leader><space>",
-      function()
-        Snacks.picker.smart()
-      end,
+      function() Snacks.picker.smart() end,
       desc = "Smart Find Files",
     },
     {
       "<leader>sk",
-      function()
-        Snacks.picker.keymaps()
-      end,
+      function() Snacks.picker.keymaps() end,
       desc = "[S]earch Keymaps",
     },
     {
       "<leader>sn",
-      function()
-        Snacks.picker.notifications()
-      end,
+      function() Snacks.picker.notifications() end,
       desc = "[S]earch [N]otification History",
     },
     -- LSP stuff
     {
       "<leader>lsc",
-      function()
-        Snacks.picker.lsp_config()
-      end,
+      function() Snacks.picker.lsp_config() end,
       desc = "Lsp Info",
     },
     {
       "gd",
-      function()
-        Snacks.picker.lsp_definitions()
-      end,
+      function() Snacks.picker.lsp_definitions() end,
       desc = "Goto Definition",
     },
     {
       "gD",
-      function()
-        Snacks.picker.lsp_declarations()
-      end,
+      function() Snacks.picker.lsp_declarations() end,
       desc = "Goto Declaration",
     },
     {
       "gr",
-      function()
-        Snacks.picker.lsp_references()
-      end,
+      function() Snacks.picker.lsp_references() end,
       nowait = true,
       desc = "References",
     },
     {
       "gi",
-      function()
-        Snacks.picker.lsp_implementations()
-      end,
+      function() Snacks.picker.lsp_implementations() end,
       desc = "Goto Implementation",
     },
     {
       "<leader>dd",
-      function()
-        Snacks.picker.diagnostics_buffer()
-      end,
+      function() Snacks.picker.diagnostics_buffer() end,
       desc = "Buffer Diagnostics",
     },
     {
       "<leader>ss",
-      function()
-        Snacks.picker.lsp_symbols()
-      end,
+      function() Snacks.picker.lsp_symbols() end,
       desc = "LSP Symbols",
     },
     {
       "<leader>e",
-      function()
-        Snacks.explorer()
-      end,
+      function() Snacks.explorer() end,
       desc = "File [E]xplorer",
     },
     {
       "<leader>sg",
-      function()
-        Snacks.picker.grep()
-      end,
+      function() Snacks.picker.grep() end,
       desc = "Grep",
     },
     {
       "<leader>st",
-      function()
-        Snacks.picker.grep({ search = [[\b(TODO|NOTE):]], live = false })
-      end,
+      function() Snacks.picker.grep({ search = [[\b(TODO|NOTE):]], live = false }) end,
       desc = "[S]earch [T]odo/Note",
     },
     {
       "<leader>:",
-      function()
-        Snacks.picker.command_history()
-      end,
+      function() Snacks.picker.command_history() end,
       desc = "Command History",
     },
     {
       "<leader>fh",
-      function()
-        Snacks.picker.files({ hidden = true, ignored = true })
-      end,
+      function() Snacks.picker.files({ hidden = true, ignored = true }) end,
       desc = "Find Hidden files",
     },
     {
       "<leader>fd",
-      function()
-        Snacks.picker.files({ cwd = "~/PDE" })
-      end,
+      function() Snacks.picker.files({ cwd = "~/PDE" }) end,
       desc = "[F]ind [D]otfiles ",
     },
     {
       "<leader>fc",
-      function()
-        Snacks.picker.files({ cwd = vim.fn.stdpath("config") })
-      end,
+      function() Snacks.picker.files({ cwd = vim.fn.stdpath("config") }) end,
       desc = "[F]ind [C]onfig File",
     },
     {
       "<leader>ff",
-      function()
-        Snacks.picker.files()
-      end,
+      function() Snacks.picker.files() end,
       desc = "Find Files",
     },
     {
       "<leader>fr",
-      function()
-        Snacks.picker.recent({ filter = { cwd = true } })
-      end,
+      function() Snacks.picker.recent({ filter = { cwd = true } }) end,
       desc = "Find Recent",
     },
     {
       "<leader>sh",
-      function()
-        Snacks.picker.help()
-      end,
+      function() Snacks.picker.help() end,
       desc = "Help Pages",
     },
     {
       "<leader>sM",
-      function()
-        Snacks.picker.man()
-      end,
+      function() Snacks.picker.man() end,
       desc = "Man Pages",
     },
     {
       "<leader>sp",
-      function()
-        Snacks.picker.lazy()
-      end,
+      function() Snacks.picker.lazy() end,
       desc = "Search for Plugin Spec",
     },
     {
       "<leader>su",
-      function()
-        Snacks.picker.undo()
-      end,
+      function() Snacks.picker.undo() end,
       desc = "Undo History",
     },
     {
       "<leader>uC",
-      function()
-        Snacks.picker.colorschemes()
-      end,
+      function() Snacks.picker.colorschemes() end,
       desc = "Colorschemes",
     },
     {
       "<leader>bdo",
-      function()
-        Snacks.bufdelete.other()
-      end,
+      function() Snacks.bufdelete.other() end,
       desc = "Delete Other Buffer",
     },
     {
       "<leader>bda",
-      function()
-        Snacks.bufdelete.all()
-      end,
+      function() Snacks.bufdelete.all() end,
       desc = "Delete All Buffer",
     },
     {
       "<leader>bdd",
-      function()
-        Snacks.bufdelete()
-      end,
+      function() Snacks.bufdelete() end,
       desc = "Delete current Buffer",
     },
     {
       "<leader>tt",
-      function()
-        Snacks.terminal()
-      end,
+      function() Snacks.terminal() end,
       desc = "Toggle Terminal",
     },
     {
       "<leader>ts",
-      function()
-        Snacks.scratch()
-      end,
+      function() Snacks.scratch() end,
       desc = "[T]oggle [S]cratch Buffer",
     },
     {
       "<leader>fb",
-      function()
-        Snacks.picker.buffers()
-      end,
+      function() Snacks.picker.buffers() end,
       desc = "Buffers",
     },
   },

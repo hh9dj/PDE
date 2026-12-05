@@ -20,9 +20,7 @@ return {
             end
             return require("render-markdown").get()
           end,
-          set = function(state)
-            require("render-markdown").set(state)
-          end,
+          set = function(state) require("render-markdown").set(state) end,
         }):map("<leader>um")
       end,
     })

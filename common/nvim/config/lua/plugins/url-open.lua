@@ -5,18 +5,14 @@ return {
   keys = {
     {
       "<leader>ou",
-      function()
-        vim.cmd("URLOpenUnderCursor")
-      end,
+      function() vim.cmd("URLOpenUnderCursor") end,
       desc = "Open Url",
     },
     {
       "<leader>hu",
       function()
         vim.cmd("URLOpenHighlightAll")
-        vim.defer_fn(function()
-          vim.cmd("URLOpenHighlightAllClear")
-        end, 5000)
+        vim.defer_fn(function() vim.cmd("URLOpenHighlightAllClear") end, 5000)
       end,
       desc = "Highlight urls",
     },

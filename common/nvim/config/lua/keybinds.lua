@@ -1,16 +1,10 @@
 local map = vim.keymap.set
 
-map("n", "zz", function()
-  vim.cmd("qa")
-end, { desc = "[Q]uit all" })
+map("n", "zz", function() vim.cmd("qa") end, { desc = "[Q]uit all" })
 
-map("n", "<Esc>", function()
-  vim.cmd("nohlsearch")
-end, { desc = "Disable Search Highlight" })
+map("n", "<Esc>", function() vim.cmd("nohlsearch") end, { desc = "Disable Search Highlight" })
 
-map("n", "<leader>li", function()
-  vim.cmd("Lazy")
-end, { desc = "[L]azy [I]nfo" })
+map("n", "<leader>li", function() vim.cmd("Lazy") end, { desc = "[L]azy [I]nfo" })
 
 map("n", "<leader>bb", function()
   local bufs = vim.fn.getbufinfo({ buflisted = 1 })
@@ -26,9 +20,7 @@ map("x", ">", ">gv", { desc = "Indent right and reselect" })
 
 map("n", "<leader>do", function()
   vim.diagnostic.open_float(nil, {
-    format = function(diagnostic)
-      return string.format("%s [%s]", diagnostic.message, diagnostic.source or "unknown source")
-    end,
+    format = function(diagnostic) return string.format("%s [%s]", diagnostic.message, diagnostic.source or "unknown source") end,
   })
 end, { desc = "[O]pen [D]iagnostics" })
 
@@ -50,13 +42,9 @@ map("n", "<leader>dc", function()
   vim.notify("Copied " .. #diagnostics .. " diagnostic(s)")
 end, { desc = "[C]opy line [D]iagnostics" })
 
-map("n", "<leader>dn", function()
-  vim.diagnostic.jump({ count = 1 })
-end, { desc = "[D]iagnostic [N]ext" })
+map("n", "<leader>dn", function() vim.diagnostic.jump({ count = 1 }) end, { desc = "[D]iagnostic [N]ext" })
 
-map("n", "<leader>dp", function()
-  vim.diagnostic.jump({ count = -1 })
-end, { desc = "[D]iagnostic [P]revious" })
+map("n", "<leader>dp", function() vim.diagnostic.jump({ count = -1 }) end, { desc = "[D]iagnostic [P]revious" })
 
 map("n", "<leader>cp", function()
   local file_path = vim.fn.fnamemodify(vim.fn.expand("%"), ":~:.")

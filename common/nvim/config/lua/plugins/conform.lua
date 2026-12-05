@@ -3,16 +3,12 @@ return {
   keys = {
     {
       "<leader>fi",
-      function()
-        vim.cmd("ConformInfo")
-      end,
+      function() vim.cmd("ConformInfo") end,
       desc = "[F]ormatters [I]nfo",
     },
     {
       "<leader>fm",
-      function()
-        require("conform").format()
-      end,
+      function() require("conform").format() end,
       mode = { "n", "v" },
       desc = "[F]ormat buffer",
     },

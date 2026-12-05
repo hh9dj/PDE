@@ -35,9 +35,7 @@ local VOXTYPE_VOL_FILE = '"${XDG_RUNTIME_DIR:-/tmp}/voxtype-vol"'
 function M.start_transcribing()
     hl.exec_cmd("voxtype record toggle")
     hl.exec_cmd(
-        "wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print $2}' > "
-            .. VOXTYPE_VOL_FILE
-            .. "; wpctl set-volume @DEFAULT_AUDIO_SINK@ 10%"
+        "wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print $2}' > " .. VOXTYPE_VOL_FILE .. "; wpctl set-volume @DEFAULT_AUDIO_SINK@ 10%"
     )
     hl.dispatch(hl.dsp.submap(vars.submap.transcribing))
 end

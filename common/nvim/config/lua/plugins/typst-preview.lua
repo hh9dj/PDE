@@ -5,9 +5,7 @@ return {
   keys = {
     {
       "<leader>tp",
-      function()
-        vim.cmd("TypstPreviewToggle")
-      end,
+      function() vim.cmd("TypstPreviewToggle") end,
       desc = "Typst Preview Toggle",
     },
   },

@@ -117,12 +117,8 @@ hl.define_submap(vars.submap.resize, helpers.setup_resize_binds)
 
 -- 13. Zoom
 hl.bind("SUPER + Z", helpers.zoom, { description = "Zoom in" })
-hl.bind("SUPER + KP_ADD", function()
-    helpers.zoom(0.5)
-end, { description = "Zoom in" })
-hl.bind("SUPER + minus", function()
-    helpers.zoom(-0.5)
-end, { description = "Zoom out" })
+hl.bind("SUPER + KP_ADD", function() helpers.zoom(0.5) end, { description = "Zoom in" })
+hl.bind("SUPER + minus", function() helpers.zoom(-0.5) end, { description = "Zoom out" })
 
 -- 14. Layouts
 helpers.setup_layout_binds()
