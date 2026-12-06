@@ -31,6 +31,7 @@
         "npm:@narumitw/pi-tool"
         "npm:pi-context-view"
         "npm:pi-zentui"
+        "npm:pi-antigravity-thin-client"
 
         {
           source = "git:github.com/hh9dj/pi-agent-extensions";

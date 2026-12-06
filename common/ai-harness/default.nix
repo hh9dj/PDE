@@ -4,6 +4,7 @@ let
 in
 {
   imports = [
+    ./antigravity
     ./claude
     ./pi-agent
   ];
