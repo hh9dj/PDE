@@ -230,8 +230,8 @@ Git worktree manager (`wt`). One worktree per sub-task, each in its own zellij t
   - Windows Terminal also has a `wt.exe` alias (`WindowsApps`). The init cache sets `$env:WORKTRUNK_BIN` to the real binary. After a worktrunk upgrade that changes its path, run `pde_init_cache`.
 - Worktree path: `..\<repo>.<branch>` (default). Relative uv path dependencies (`../mylib`) still resolve.
 - User hooks (all repositories, no approval):
-  - `pre-start`: `wt step copy-ignored` copies gitignored files (`.env`, `node_modules`, `.venv`). Build output (`dist/`) and caches are excluded. NTFS has no reflinks, so every file is a full copy. A copied `.venv` contains absolute paths.
-  - `post-start` (background): `uv sync --frozen` if `uv.lock`, `pnpm install --frozen-lockfile` or `npm install --prefer-offline` if a lockfile exists. These steps sync the copied dependencies. Logs: `wt config state logs`.
+  - `pre-start`: `wt step copy-ignored` copies local gitignored files (`.env`, local config). Dependency folders (`.venv`, `node_modules`), build output (`dist/`) and caches are excluded. A copied `.venv` contains absolute paths, and NTFS has no reflinks, so copies are slow.
+  - `post-switch` (background): `uv sync --frozen` if `uv.lock`, `pnpm install --frozen-lockfile` or `npm install --prefer-offline` if a lockfile exists. Dependencies are rebuilt from the package caches on every switch, so a changed lockfile is picked up. Logs: `wt config state logs`.
   - `post-switch` (background): inside zellij, `zellij action rename-tab` names the current tab after the branch.
 
 ### Workflow: parallel sub-tasks, one PR

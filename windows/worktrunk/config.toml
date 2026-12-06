@@ -3,9 +3,9 @@
 # Default worktree path: ../<repo>.<branch> (siblings of the repository).
 # Relative uv path dependencies such as ../mylib keep working from a worktree.
 
-# wt step copy-ignored: copy gitignored files (.env, local config, node_modules, .venv).
-# NTFS has no reflinks, so every file is a full copy. This is slow for large trees.
-# A copied .venv contains absolute paths. post-start runs uv sync to repair it.
+# wt step copy-ignored: copy only local files (.env, local config).
+# NTFS has no reflinks, so every copied file is a full copy. Dependency folders are not copied:
+# a copied .venv has absolute paths, and a copied node_modules is slow. Both are rebuilt instead.
 [step.copy-ignored]
 exclude = [
     "dist/",
@@ -13,24 +13,23 @@ exclude = [
     ".pytest_cache/",
     ".ruff_cache/",
     ".mypy_cache/",
+    ".venv/",         # shortcut: rebuilt by uv sync, a copy breaks absolute paths
+    "node_modules/",  # shortcut: rebuilt from the npm/pnpm cache, a copy is slow on NTFS
 ]
 
 # Blocking: the copied files exist before gemini and nvim start.
 [pre-start]
 copy = "wt step copy-ignored"
 
-# Background: sync the copied dependencies with the lockfiles. Logs: wt config state logs.
-# npm install (not npm ci) reuses the copied node_modules. npm ci would delete it first.
-[post-start]
+# Background, after every wt switch: install the dependencies from the lockfiles.
+# The commands are idempotent, so an up-to-date tree is quick. Running on every switch
+# also covers a lockfile that changed after a pull. Logs: wt config state logs.
+[post-switch]
 deps = """
 if [ -f uv.lock ]; then uv sync --frozen; fi
 if [ -f pnpm-lock.yaml ]; then pnpm install --frozen-lockfile
 elif [ -f package-lock.json ]; then npm install --prefer-offline --no-audit --no-fund; fi
 """
-
-# Background, after every wt switch: name the current zellij tab after the branch.
-# Does nothing outside zellij. zellij-attention adds its status icon to the new name.
-[post-switch]
 zellij-tab = """
 if [ -n "$ZELLIJ" ]; then zellij action rename-tab "{{ branch }}"; fi
 """
