@@ -136,6 +136,7 @@ function croot {
 # Old config is backed up as <file>.bak-<timestamp>. Add -DryRun to see what would change.
 $global:PdeSetupScripts = [ordered]@{
     profile    = "powershell\setup.ps1"
+    nushell    = "nushell\setup.ps1"
     zellij     = "zellij\setup.ps1"
     starship   = "starship\setup.ps1"
     alacritty  = "alacritty\setup.ps1"

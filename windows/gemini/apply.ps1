@@ -1,5 +1,6 @@
 # Merge the PDE gemini-cli settings into ~/.gemini WITHOUT replacing company config.
 # - settings.json: sets only ui.customThemes.<name>, ui.theme and general.preferredEditor (values from settings.json). All other keys stay.
+#   Also adds the mcpServers of settings.json (nushell MCP server, needs nu in PATH). Other servers stay.
 #   Also merges the hook groups of hooks.json (zellij tab notifications, needs setup_zellij). Company hooks stay.
 # - keybindings.json: adds the entries of keybindings.json that are missing.
 # - GEMINI.md (from AGENTS.md) and skills/: copied from common/ai-harness (one folder per skill; other skills stay).
@@ -58,7 +59,12 @@ foreach ($hookEvent in $pdeHooks.Keys) {
     $settings["hooks"][$hookEvent] = @($groups + $pdeHooks[$hookEvent])
 }
 $changed = $changed -or ($oldHooks -ne ($settings["hooks"] | ConvertTo-Json -Depth 20 -Compress))
-Save-Json $settingsPath $settings $changed "settings.json (theme, preferredEditor, hooks)"
+# mcpServers: add or replace the servers of settings.json by name. Company servers stay.
+if (-not $settings.ContainsKey("mcpServers")) { $settings["mcpServers"] = @{} }
+$oldMcp = $settings["mcpServers"] | ConvertTo-Json -Depth 20 -Compress
+foreach ($server in $want.mcpServers.Keys) { $settings["mcpServers"][$server] = $want.mcpServers[$server] }
+$changed = $changed -or ($oldMcp -ne ($settings["mcpServers"] | ConvertTo-Json -Depth 20 -Compress))
+Save-Json $settingsPath $settings $changed "settings.json (theme, preferredEditor, hooks, mcpServers)"
 
 # keybindings.json: add missing entries
 $kbPath = Join-Path $GeminiDir "keybindings.json"

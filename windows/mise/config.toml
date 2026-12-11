@@ -13,6 +13,10 @@ npm.package_manager = "npm"
 zellij = "latest"
 television = "latest"
 starship = "latest"
+# nu is pre-1.0 and breaks between releases: pinned to a minor version, raise it by hand.
+"aqua:nushell/nushell" = "0.115"
+# completions for nu (external completer)
+"aqua:carapace-sh/carapace-bin" = "latest"
 
 # --- Editor ---
 # Explicit backend: the registry lists vfox first, then aqua (prebuilt release).

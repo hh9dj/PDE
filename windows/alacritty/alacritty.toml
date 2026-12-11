@@ -18,8 +18,8 @@ family = "JetBrainsMono Nerd Font"
 style = "Regular"
 
 [terminal.shell]
-program = "pwsh"
-args = ["-NoLogo"]
+program = "nu"
+args = []
 
 [colors.primary]
 background = "#eff1f5"

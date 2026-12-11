@@ -35,7 +35,7 @@ Update: `pde_pull`, then `setup_all`. List the commands: `setup_list`.
 
 ## Commands
 
-- `setup_<tool>`: profile, zellij, starship, alacritty, git, television, gemini, bat, ripgrep, mise, nvim, glazewm, yasb, worktrunk, yazi, flow. `-DryRun` shows the changes.
+- `setup_<tool>`: profile, nushell, zellij, starship, alacritty, git, television, gemini, bat, ripgrep, mise, nvim, glazewm, yasb, worktrunk, yazi, flow. `-DryRun` shows the changes.
 - `setup_all`: all of them. `setup_tools`: `install.ps1`. `setup_list`, `pde_pull`, `pde_init_cache` (PowerShell init cache).
 - `keep_awake [-Display] [-Minutes n]`: blocks Windows sleep (`scripts\keep-awake.ps1`). Run it in its own zellij pane and keep the pwsh process alive. Detaching zellij is fine. Ctrl+C releases it. Check with `powercfg /requests`. Administrator sleep policies are not bypassed.
 - Backups: `<name>.bak-<timestamp>`, the 5 newest are kept (`$env:PDE_KEEP_BACKUPS` changes it).
@@ -136,12 +136,22 @@ Prompt. Mirrors `common/starship/default.nix`.
 - `command_timeout = 1000`. gcloud module off. Emoji git status symbols.
 - pwsh: the profile loads `starship init powershell --print-full-init` from the init cache (see PowerShell).
 
+## nushell
+
+Interactive shell in alacritty. pwsh stays for zellij, gemini hooks, the `setup_*` commands and agents.
+
+- Dependencies: `nu` (pinned to a minor version) and `carapace-bin` (completions), both from mise (`mise\config.toml`). Optional (skipped when missing): `starship`, `zoxide`, `tv`, `wt`, `mise`, `fzf`, `eza`, `bat`.
+- `setup_nushell`: copies `nushell\config.nu` to `%APPDATA%\nushell` and writes the init scripts to `%APPDATA%\nushell\vendor\autoload`. Run it again after a tool upgrade. `mise` needs `$env:PDE_MISE_ACTIVATE`.
+- `config.nu`: env vars, the same aliases as the pwsh profile, `Ctrl+r` = fzf history. `setup [tool]` runs `setup_<tool>` in pwsh.
+- nu is not bash: no `&&` (use `;`), `$env.FOO = "x"` instead of `export`, `save` instead of `>`.
+- Startup time: `pbench` (hyperfine).
+
 ## alacritty
 
-- Dependencies: `alacritty`, `pwsh` 7, font `JetBrainsMono-NF`.
+- Dependencies: `alacritty`, `nu`, font `JetBrainsMono-NF`.
 - `setup_alacritty`: copies `alacritty\alacritty.toml` to `%APPDATA%\alacritty` (alacritty has no XDG support on Windows).
 - Catppuccin Latte colors (ANSI black is `#5c5f77` so secondary text stays readable).
-- Shell `pwsh -NoLogo`. Font JetBrainsMono Nerd Font 16. Padding 180 x 90. Scrollback 10000 lines. `TERM = xterm-256color`.
+- Shell `nu`. Font JetBrainsMono Nerd Font 16. Padding 180 x 90. Scrollback 10000 lines. `TERM = xterm-256color`.
 - `Shift+Enter` and `Alt+Enter` send CSI-u sequences (new line in gemini).
 
 ## zellij
@@ -282,7 +292,7 @@ gh pr create --fill               # or the link printed by git push
 
 - Dependencies: `gemini` (company install, checked with 0.67.0), `pwsh` 7, `nvim`.
 - `setup_gemini` (runs `gemini\apply.ps1`, `-DryRun` works). The gemini config files live in `gemini\`: `settings.json`, `keybindings.json`, `catppuccin-latte.json`, `hooks.json`. It merges into `~\.gemini` and never replaces company config:
-  - `settings.json`: only `ui.customThemes.CatppuccinLatte`, `ui.theme` and `general.preferredEditor` (values from `gemini\settings.json`).
+  - `settings.json`: only `ui.customThemes.CatppuccinLatte`, `ui.theme` and `general.preferredEditor` (values from `gemini\settings.json`). It also adds `mcpServers.nushell` (`nu --mcp -n`, built into nu). `-n` skips `config.nu`, so the agent gets plain nu without your aliases (`ls` = eza, `cat` = bat). The server has no sandbox and runs with your permissions: do not set `trust` for it. Other MCP servers stay.
   - `keybindings.json`: adds the missing entries of `gemini\keybindings.json`.
   - `hooks`: merges `gemini\hooks.json`. `AfterAgent` and `Notification` (`ToolPermission`) run `~\.config\zellij\attention.ps1` for the zellij tab notifications. Needs `setup_zellij`. PDE hook groups (command with `zellij\attention.ps1`) are replaced, company hook groups stay.
   - `GEMINI.md` (from `AGENTS.md`) and `skills/`: copied from `common/ai-harness` (shared with NixOS). Each skill folder is installed on its own so company or other skills in `~\.gemini\skills` stay.

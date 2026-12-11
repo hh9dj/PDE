@@ -4,5 +4,14 @@
     },
     "general": {
         "preferredEditor": "neovim"
+    },
+    "mcpServers": {
+        "nushell": {
+            "command": "nu",
+            "args": [
+                "--mcp",
+                "-n"
+            ]
+        }
     }
 }
