@@ -16,7 +16,7 @@ def main [--dry-run, --ultrawide, --side-gap: int = 1200] {
         | save --force --raw $patched
         $source = $patched
     }
-    let dir = $nu.home-path | path join .glzr glazewm
+    let dir = $nu.home-dir | path join .glzr glazewm
     install-pde-config $source ($dir | path join config.yaml)
     install-pde-config ($here | path join toggle-ultrawide.nu) ($dir | path join toggle-ultrawide.nu)
 }

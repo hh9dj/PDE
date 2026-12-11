@@ -5,5 +5,5 @@ const here = path self .
 
 def main [--dry-run] {
     $env.PDE_DRY_RUN = $dry_run
-    install-pde-config ($here | path join config) ($nu.home-path | path join .config bat config)
+    install-pde-config ($here | path join config) ($nu.home-dir | path join .config bat config)
 }

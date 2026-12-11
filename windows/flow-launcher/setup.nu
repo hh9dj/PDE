@@ -7,7 +7,7 @@ def main [--dry-run] {
     # Scoop installs the portable build (UserData next to the app).
     # The installer build uses %APPDATA%\FlowLauncher.
     let candidates = [
-        ($nu.home-path | path join scoop persist flow-launcher UserData)
+        ($nu.home-dir | path join scoop persist flow-launcher UserData)
         ($env.APPDATA | path join FlowLauncher)
     ]
     let data_dir = $candidates | where {|dir| $dir | path join Settings Settings.json | path exists } | get 0?

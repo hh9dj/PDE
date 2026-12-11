@@ -9,7 +9,7 @@ def main [--dry-run] {
     $env.PDE_DRY_RUN = $dry_run
     # nvim reads $XDG_CONFIG_HOME/nvim on every system, so the config goes to ~/.config/nvim.
     # On Windows the user variable XDG_CONFIG_HOME must point to ~/.config (GUI launches and new terminals read it).
-    let config = $nu.home-path | path join .config
+    let config = $nu.home-dir | path join .config
     install-pde-config ($here | path join .. .. common nvim config) ($config | path join nvim) --replace
     ensure-user-env XDG_CONFIG_HOME $config
 

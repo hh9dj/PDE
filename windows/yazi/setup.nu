@@ -7,11 +7,11 @@ const here = path self .
 
 def main [--dry-run] {
     $env.PDE_DRY_RUN = $dry_run
-    let config = $nu.home-path | path join .config yazi
+    let config = $nu.home-dir | path join .config yazi
     install-pde-config ($here | path join .. .. common yazi conf) $config
     ensure-user-env YAZI_CONFIG_HOME $config
 
-    let file = $nu.home-path | path join scoop apps git current usr bin file.exe
+    let file = $nu.home-dir | path join scoop apps git current usr bin file.exe
     if ($file | path exists) {
         ensure-user-env YAZI_FILE_ONE $file
     } else {

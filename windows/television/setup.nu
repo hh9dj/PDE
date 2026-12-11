@@ -6,7 +6,7 @@ const here = path self .
 
 def main [--dry-run] {
     $env.PDE_DRY_RUN = $dry_run
-    let dir = $nu.home-path | path join .config television
+    let dir = $nu.home-dir | path join .config television
     let common = $here | path join .. .. common television
     install-pde-config ($common | path join config.toml) ($dir | path join config.toml)
     for channel in [git-branch git-refs git-log git-diff git-reflog nu-history] {

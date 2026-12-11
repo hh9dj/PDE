@@ -7,8 +7,8 @@ $env.config.history.max_size = 5000
 
 # ENV VARS
 # The PDE repo must be in $HOME\PDE (or set $env.PDE_DIR before nu starts).
-$env.PDE_DIR = $env.PDE_DIR? | default ($nu.home-path | path join PDE)
-let config_dir = $nu.home-path | path join .config
+$env.PDE_DIR = $env.PDE_DIR? | default ($nu.home-dir | path join PDE)
+let config_dir = $nu.home-dir | path join .config
 load-env {
     XDG_CONFIG_HOME: $config_dir
     EDITOR: "nvim"
@@ -84,9 +84,9 @@ alias c = clear
 alias reload = exec nu
 
 def e [...args] { ^$env.EDITOR ...$args }
-def task [] { ^$env.EDITOR ($nu.home-path | path join task.md) }
+def task [] { ^$env.EDITOR ($nu.home-dir | path join task.md) }
 def --env croot [] { cd (git rev-parse --show-toplevel | str trim) }
-def --env dotconf [] { cd ($nu.home-path | path join .config) }
+def --env dotconf [] { cd ($nu.home-dir | path join .config) }
 def pbench [] { hyperfine --warmup 5 "nu -c exit" }
 def pde-pull [] { git -C $env.PDE_DIR pull --ff-only }
 

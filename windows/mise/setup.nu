@@ -6,7 +6,7 @@ const here = path self .
 
 def main [--dry-run] {
     $env.PDE_DRY_RUN = $dry_run
-    install-pde-config ($here | path join config.toml) ($nu.home-path | path join .config mise conf.d pde.toml)
+    install-pde-config ($here | path join config.toml) ($nu.home-dir | path join .config mise conf.d pde.toml)
 
     # Shims: small executables in one folder (<mise data>/shims), one per installed tool.
     # With the folder in the user PATH, programs that do not start from nu (editors, GUI apps, python

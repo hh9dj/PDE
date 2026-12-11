@@ -2,7 +2,7 @@
 # Ultrawide: big left and right outer gaps, so the windows stay in the middle of the screen.
 # Installed by "setup glazewm" to ~/.glzr/glazewm. The YASB layout button ([N]/[U]) runs it.
 def main [--side-gap: int = 1200] {
-    let config = $nu.home-path | path join .glzr glazewm config.yaml
+    let config = $nu.home-dir | path join .glzr glazewm config.yaml
     let text = open --raw $config
     # Only the outer_gap block has left: and right: keys.
     let gap = if ($text =~ r#'(?m)^\s+left: '30px''#) { $"($side_gap)px" } else { "30px" }

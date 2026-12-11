@@ -12,7 +12,7 @@ def main [--skip-mise] {
     # Scoop
     if (which scoop.cmd | is-empty) {
         powershell -NoProfile -ExecutionPolicy Bypass -Command "Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force; Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression"
-        $env.PATH = $env.PATH | prepend ($nu.home-path | path join scoop shims)
+        $env.PATH = $env.PATH | prepend ($nu.home-dir | path join scoop shims)
     }
 
     # Git is required to add buckets
@@ -60,7 +60,7 @@ def main [--skip-mise] {
     let user_env = {
         EDITOR: "nvim"
         VISUAL: "nvim"
-        ZELLIJ_CONFIG_DIR: ($nu.home-path | path join .config zellij)
+        ZELLIJ_CONFIG_DIR: ($nu.home-dir | path join .config zellij)
     }
     for name in ($user_env | columns) {
         if (get-user-env $name) != ($user_env | get $name) { set-user-env $name ($user_env | get $name) }

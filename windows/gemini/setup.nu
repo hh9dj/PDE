@@ -28,7 +28,7 @@ def save-json [path: string, data: any, old: any, label: string, dry_run: bool] 
 
 def main [--gemini-dir: string, --dry-run] {
     $env.PDE_DRY_RUN = $dry_run
-    let gemini_dir = $gemini_dir | default ($nu.home-path | path join .gemini)
+    let gemini_dir = $gemini_dir | default ($nu.home-dir | path join .gemini)
     let shared = $here | path join .. .. common ai-harness    # AGENTS.md and skills shared with NixOS
 
     # settings.json: theme and editor only (values from settings.json), hooks, mcpServers
