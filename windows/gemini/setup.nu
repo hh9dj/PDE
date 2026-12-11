@@ -1,5 +1,7 @@
 # Merge the PDE gemini-cli settings into ~/.gemini WITHOUT replacing company config.
-# - settings.json: sets only ui.customThemes.<name>, ui.theme and general.preferredEditor (values from settings.json). All other keys stay.
+# - settings.json: sets only ui.theme (built-in ANSI Light theme, follows the terminal palette) and
+#   general.preferredEditor (values from settings.json). All other keys stay.
+#   The custom theme of older PDE versions (ui.customThemes.CatppuccinLatte) is removed; company themes stay.
 #   Also adds the mcpServers of settings.json (nushell MCP server, needs nu in PATH). Other servers stay.
 #   Also merges the hook groups of hooks.json (zellij tab notifications, needs "setup zellij"). Company hooks stay.
 # - keybindings.json: adds the entries of keybindings.json that are missing.
@@ -33,12 +35,16 @@ def main [--gemini-dir: string, --dry-run] {
 
     # settings.json: theme and editor only (values from settings.json), hooks, mcpServers
     let want = open ($here | path join settings.json)
-    let theme = open ($here | path join catppuccin-latte.json)
     let settings_path = $gemini_dir | path join settings.json
     let settings = read-json $settings_path {}
 
-    let themes = $settings | get -o ui.customThemes | default {} | upsert $theme.name $theme
-    let ui = $settings | get -o ui | default {} | upsert customThemes $themes | upsert theme $want.ui.theme
+    # Theme: built-in ANSI Light (uses the terminal palette, Catppuccin Latte in alacritty).
+    # Drop the custom theme an older setup wrote; company themes stay.
+    mut ui = $settings | get -o ui | default {}
+    if "customThemes" in ($ui | columns) and ("CatppuccinLatte" in ($ui.customThemes | columns)) {
+        $ui = $ui | upsert customThemes ($ui.customThemes | reject CatppuccinLatte)
+    }
+    let ui = $ui | upsert theme $want.ui.theme
     let general = $settings | get -o general | default {} | upsert preferredEditor $want.general.preferredEditor
 
     # hooks: zellij tab notifications (windows/gemini/hooks.json). Company hook groups stay.

@@ -1,0 +1,19 @@
+[metadata]
+name = "agents"
+description = "Running agents and their state (all zellij sessions)"
+requirements = ["zellij"]
+
+# nu -n runs agents.nu from the installed cable folder (TELEVISION_CONFIG, set in config.nu).
+[source]
+command = "nu -n ($env.TELEVISION_CONFIG | path join cable agents.nu)"
+shell = "nu"
+
+[keybindings]
+enter = ["actions:switch", "quit"]
+
+# Line: "state | session | pane | dir". Outside zellij, attach to the session (no pane focus).
+[actions.switch]
+description = "Go to the agent's session and pane"
+command = "let p = ({} | split row ' | '); if ($env.ZELLIJ? | is-not-empty) { zellij action switch-session ($p | get 1) --pane-id $'terminal_($p | get 2)' } else { zellij attach ($p | get 1) }"
+shell = "nu"
+mode = "fork"

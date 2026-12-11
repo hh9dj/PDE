@@ -1,17 +1,9 @@
 {
     "ui": {
-        "theme": "CatppuccinLatte"
+        "theme": "ANSI Light"
     },
     "general": {
         "preferredEditor": "neovim"
     },
-    "mcpServers": {
-        "nushell": {
-            "command": "nu",
-            "args": [
-                "--mcp",
-                "-n"
-            ]
-        }
-    }
+    "mcpServers": {}
 }

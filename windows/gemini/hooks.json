@@ -1,4 +1,14 @@
 {
+    "BeforeAgent": [
+        {
+            "hooks": [
+                {
+                    "type": "command",
+                    "command": "nu -n \"$HOME\\.config\\zellij\\attention.nu\" working"
+                }
+            ]
+        }
+    ],
     "AfterAgent": [
         {
             "hooks": [
@@ -16,6 +26,16 @@
                 {
                     "type": "command",
                     "command": "nu -n \"$HOME\\.config\\zellij\\attention.nu\" waiting"
+                }
+            ]
+        }
+    ],
+    "SessionEnd": [
+        {
+            "hooks": [
+                {
+                    "type": "command",
+                    "command": "nu -n \"$HOME\\.config\\zellij\\attention.nu\" remove"
                 }
             ]
         }
