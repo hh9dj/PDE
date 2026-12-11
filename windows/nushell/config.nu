@@ -106,17 +106,19 @@ def pde-setup-tools [] {
     | sort
 }
 def pde-setup-names [] { pde-setup-tools | append [all tools list] }
-def setup [tool: string@pde-setup-names, ...args: string] {
+def setup [tool: string@pde-setup-names, --dry-run, --skip-mise] {
     let windows = $env.PDE_DIR | path join windows
+    # flags of the setup scripts: only the ones each script declares
+    let dry = if $dry_run { ["--dry-run"] } else { [] }
     match $tool {
         "list" => { pde-setup-names }
-        "tools" => { ^$nu.current-exe -n ($windows | path join install.nu) ...$args }
+        "tools" => { ^$nu.current-exe -n ($windows | path join install.nu) ...(if $skip_mise { ["--skip-mise"] } else { [] }) }
         "all" => {
             for name in (pde-setup-tools) {
                 print $"== setup ($name)"
-                ^$nu.current-exe -n ($windows | path join $name setup.nu) ...$args
+                ^$nu.current-exe -n ($windows | path join $name setup.nu) ...$dry
             }
         }
-        _ => { ^$nu.current-exe -n ($windows | path join $tool setup.nu) ...$args }
+        _ => { ^$nu.current-exe -n ($windows | path join $tool setup.nu) ...$dry }
     }
 }

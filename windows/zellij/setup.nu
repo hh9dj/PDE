@@ -6,7 +6,7 @@ const here = path self .
 def main [--dry-run] {
     $env.PDE_DRY_RUN = $dry_run
     let dir = $nu.home-dir | path join .config zellij
-    let source = $env.TEMP | path join "zellij-config.kdl"
+    let source = $nu.temp-dir | path join "zellij-config.kdl"
     open --raw ($here | path join .. .. common zellij config.kdl)
     | str replace --regex '(?m)^default_shell "zsh"' 'default_shell "nu"'
     | save --force --raw $source

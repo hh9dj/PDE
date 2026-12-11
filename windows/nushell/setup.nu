@@ -5,8 +5,8 @@ use ../scripts/lib.nu *
 
 const here = path self .
 
-# stdout of a command, an error when it fails
-def capture [exe: string, ...args: string] {
+# stdout of a command, an error when it fails. Arguments are a list: "--cmd" after a custom command name would be read as its flag.
+def capture [exe: string, args: list<string>] {
     let out = ^$exe ...$args | complete
     if $out.exit_code != 0 { error make {msg: $"($exe) ($args | str join ' ') failed: ($out.stderr | str trim)"} }
     $out.stdout
@@ -19,15 +19,15 @@ def main [--dry-run] {
 
     # name -> closure that returns the init script. mise is opt-in ($env.PDE_MISE_ACTIVATE), like before.
     let generators = {
-        carapace: {|| capture carapace _carapace nushell }
-        mise: {|| if ($env.PDE_MISE_ACTIVATE? | is-not-empty) { capture mise activate nu } }
-        starship: {|| capture starship init nu }
-        tv: {|| capture tv init nu }
-        zoxide: {|| capture zoxide init nushell --cmd cd }
+        carapace: {|| capture carapace ["_carapace" "nushell"] }
+        mise: {|| if ($env.PDE_MISE_ACTIVATE? | is-not-empty) { capture mise ["activate" "nu"] } }
+        starship: {|| capture starship ["init" "nu"] }
+        tv: {|| capture tv ["init" "nu"] }
+        zoxide: {|| capture zoxide ["init" "nushell" "--cmd" "cd"] }
         wt: {||
             # Windows Terminal also installs a wt.exe alias (WindowsApps): WORKTRUNK_BIN points the wrapper to the real binary.
             let exe = which wt --all | where type == external and path !~ WindowsApps | get 0?.path?
-            if $exe != null { $"$env.WORKTRUNK_BIN = '($exe)'\n" + (capture $exe config shell init nu) }
+            if $exe != null { $"$env.WORKTRUNK_BIN = '($exe)'\n" + (capture $exe ["config" "shell" "init" "nu"]) }
         }
     }
 

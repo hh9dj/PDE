@@ -47,6 +47,7 @@
             # test tools for the windows/ dotfiles
             zellij
             powershell
+            nushell
             (writeShellScriptBin "clone-projects" (builtins.readFile ./common/git/clone-projects))
           ];
         };

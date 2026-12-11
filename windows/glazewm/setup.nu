@@ -10,7 +10,7 @@ def main [--dry-run, --ultrawide, --side-gap: int = 1200] {
     $env.PDE_DRY_RUN = $dry_run
     mut source = $here | path join config.yaml
     if $ultrawide {
-        let patched = $env.TEMP | path join "glazewm-config.yaml"
+        let patched = $nu.temp-dir | path join "glazewm-config.yaml"
         open --raw $source
         | str replace --all --regex r#'(?m)^(\s+(?:left|right): )'30px''# $"${1}'($side_gap)px'"
         | save --force --raw $patched
