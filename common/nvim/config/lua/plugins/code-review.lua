@@ -56,6 +56,17 @@ local function open_menu()
   end)
 end
 
+-- Submit comment input with CR in normal mode
+local input_group = vim.api.nvim_create_augroup("CodeReviewInputKeys", { clear = true })
+vim.api.nvim_create_autocmd("User", {
+  group = input_group,
+  pattern = "CodeReviewInputEnter",
+  callback = function(ev)
+    local funcs = require("code-review").get_input_buffer_functions(ev.data.buf)
+    vim.keymap.set("n", "<CR>", funcs.submit, { buffer = ev.data.buf, nowait = true })
+  end,
+})
+
 return {
   "choplin/code-review.nvim",
   event = "VeryLazy",
