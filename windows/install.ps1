@@ -1,6 +1,6 @@
 # Install the Windows PDE tools (user space, no administrator rights).
 # - Scoop: apps and fonts (list below).
-# - mise: the tools of mise\pde.toml (lazysql, worktrunk, nvim language servers and formatters).
+# - mise: the tools of mise\config.toml (zellij, nvim, CLI tools, lazysql, worktrunk, nvim language servers and formatters).
 # Usage: pwsh -ExecutionPolicy Bypass -File .\install.ps1 [-SkipMise]
 # Safe to run again: installed apps are skipped. Configs are installed with setup_all (see README.md).
 param([switch]$SkipMise)
@@ -29,40 +29,13 @@ $apps = @(
     # shell and terminal
     "pwsh"
     "alacritty"
-    "zellij"
-    "television"
-    "starship"
     "JetBrainsMono-NF"
 
-    # editor
-    "neovim"
-
-    # CLI tools (same as common/zsh)
-    "ripgrep"
-    "fd"
-    "fzf"
-    "zoxide"
-    "bat"
+    # CLI tools without a Windows build in mise (the others come from mise, see mise/config.toml)
     "eza"
-    "delta"
-    "jq"
-    "deno"
-    "yazi"
     "btop"
     "mise"
-    "hyperfine"
-    "ast-grep"
-
-    # neovim: language servers and tools (the npm ones come from mise, see mise/pde.toml)
-    "lua-language-server"
-    "marksman"
-    "stylua"
-    "shfmt"
-    "taplo"
-    "ruff"
-    "zig"
     "make"
-    "tree-sitter"
 
     # desktop
     "glazewm"
@@ -97,7 +70,7 @@ foreach ($name in $userEnv.Keys) {
 }
 
 # mise tools. Needs node in the global mise config (npm backend, company registry).
-# setup.ps1 installs pde.toml and the shims dir. It runs again after the install to create the new shims.
+# setup.ps1 installs config.toml and the shims dir. It runs again after the install to create the new shims.
 if (-not $SkipMise) {
     $setupMise = Join-Path $PSScriptRoot "mise\setup.ps1"
     if (-not (Get-Command mise -ErrorAction SilentlyContinue)) {

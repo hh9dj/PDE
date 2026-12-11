@@ -27,6 +27,11 @@ ui {
     }
 }
 
+// Inbox: panes that need input, failed, done or working. Needs a zellij release with the inbox (not 0.45.1).
+attention {
+    enabled true
+}
+
 // PLUGINS
 // Tab icons: waiting = needs input, completed = task done. Focusing the pane clears it.
 // Pinned version in the URL. Behind a proxy zellij needs HTTPS_PROXY in its environment.
@@ -219,6 +224,8 @@ keybinds clear-defaults=true {
             }
             SwitchToMode "locked"
         }
+        // inbox (ToggleSessionCard): needs-input, failed, done and working panes
+        bind "a" { ToggleSessionCard; SwitchToMode "locked"; }
         bind "d" { Detach; }
         bind "Ctrl q" { Quit; }
 

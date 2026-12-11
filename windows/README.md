@@ -25,13 +25,12 @@ Update: `pde_pull`, then `setup_all`. List the commands: `setup_list`.
 `install.ps1` (run it with `setup_tools`, or `pwsh -ExecutionPolicy Bypass -File .\install.ps1 [-SkipMise]`). Safe to run again: installed apps are skipped.
 
 - Scoop: installs scoop if missing, adds the buckets `extras` and `nerd-fonts`, installs the apps of the list in the script.
-  - shell and terminal: `pwsh`, `alacritty`, `zellij`, `television`, `starship`, `JetBrainsMono-NF`.
-  - editor: `neovim`.
-  - CLI: `ripgrep`, `fd`, `fzf`, `zoxide`, `bat`, `eza`, `delta`, `jq`, `deno`, `yazi`, `btop`, `mise`, `hyperfine`, `ast-grep`.
-  - neovim tools: `lua-language-server`, `marksman`, `stylua`, `shfmt`, `taplo`, `ruff`, `zig`, `make`, `tree-sitter`.
+  - shell and terminal: `pwsh`, `alacritty`, `JetBrainsMono-NF`.
+  - CLI without a mise build: `eza`, `btop`, `mise`, `make`.
   - desktop: `glazewm`, `yasb`, `flow-launcher`, `autohotkey`.
+- mise (`mise\config.toml`): zellij, television, starship, neovim, ripgrep, fd, fzf, zoxide, bat, delta, jq, yazi, hyperfine, ast-grep, zig, deno, tree-sitter, and the nvim tools and language servers.
 - User variables: `EDITOR`, `VISUAL` = nvim, `ZELLIJ_CONFIG_DIR`.
-- mise: runs `mise\setup.ps1`, then `mise install` (the tools of `mise\pde.toml`), then `mise\setup.ps1` again to create the shims. `-SkipMise` skips this part. `node` must be in your global mise config (npm backend).
+- mise: runs `mise\setup.ps1`, then `mise install` (the tools of `mise\config.toml`), then `mise\setup.ps1` again to create the shims. `-SkipMise` skips this part. `node` must be in your global mise config (npm backend).
 - A failed app is listed at the end. Check the proxy, then run the script again.
 
 ## Commands
@@ -48,7 +47,7 @@ Update: `pde_pull`, then `setup_all`. List the commands: `setup_list`.
 - Terminal and multiplexer: `alacritty`, `zellij`.
 - Editor and agent: `nvim`, `gemini`.
 - CLI: `git` (with `delta`), `worktrunk` (git worktrees), `bat`, `eza`, `fd`, `ripgrep`, `jq`, `btop`, `yazi`.
-- Runtimes: `mise` (scoop for the rest).
+- Runtimes: `mise` (scoop for the rest, see Install script).
 - Desktop: `glazewm`, `yasb`, `flow-launcher`.
 - Clipboard history: `Win+V`.
 
@@ -186,9 +185,9 @@ tmux replacement with the same prefix and keys as `common/tmux/tmux.conf`.
 ## mise
 
 - Dependencies: `mise` (scoop), `node` in your global mise config (for the npm tools).
-- `setup_mise`: copies `mise\pde.toml` to `~\.config\mise\conf.d\pde.toml` and adds the shims dir to the user PATH. `install.ps1` runs it and `mise install`. By hand: `setup_mise`, `mise install` (through the company npm registry), `setup_mise` again to create the shims of the new tools.
+- `setup_mise`: copies `mise\config.toml` to `~\.config\mise\conf.d\pde.toml` and adds the shims dir to the user PATH. `install.ps1` runs it and `mise install`. By hand: `setup_mise`, `mise install` (through the company npm registry), `setup_mise` again to create the shims of the new tools.
 - Your `~\.config\mise\config.toml` is not changed.
-- `pde.toml`: `lazysql` and `worktrunk` (GitHub release), and the nvim tools, language servers, formatters, and linters (mise registry, GitHub releases, and npm backend).
+- `config.toml`: `lazysql` and `worktrunk` (GitHub release), and the nvim tools, language servers, formatters, and linters (mise registry, GitHub releases, and npm backend).
 - pwsh: the shims dir in the user PATH gives the tools. Optional: set `$env:PDE_MISE_ACTIVATE = "1"` in `local.ps1`, then `pde_init_cache`, to load `mise activate pwsh` (per-directory tools and env vars of `mise.toml`). It runs `mise hook-env` at each prompt, so the prompt is slower.
 - Other programs (GUI apps, `cmd.exe`, python subprocesses): the shims dir (`%LOCALAPPDATA%\mise\shims`) is first in the user PATH.
 
@@ -197,7 +196,7 @@ tmux replacement with the same prefix and keys as `common/tmux/tmux.conf`.
 Config source: `common/nvim/config` (shared with NixOS).
 
 - Dependencies: `nvim` 0.12+, `git`, `rg`, `fd`, `make`, `deno`, `zig`, `tree-sitter` (scoop, `install.ps1`).
-- Tools, language servers, formatters, and linters (`mise\pde.toml`, needs `node` for npm packages):
+- Tools, language servers, formatters, and linters (`mise\config.toml`, needs `node` for npm packages):
   - tools: `deno`, `tree-sitter`, `just`.
   - language servers: `lua-language-server`, `just-lsp`, `harper-ls`, `tinymist`, `ruff`, `marksman`, `taplo`, `bash-language-server`, `dockerfile-language-server-nodejs`, `pyright`, `typescript`, `@typescript/native-preview` (`tsgo`), `@vue/language-server`, `vscode-langservers-extracted`, `yaml-language-server`, `postgres-language-server`, `biome`.
   - formatters and linters: `stylua`, `shfmt`, `yamlfmt`, `sqruff` (also the SQL language server), `gofumpt`, `kdlfmt`, `prettierd`, `clang-format`, `dockerfmt`, `eslint_d`.

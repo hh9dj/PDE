@@ -4,7 +4,7 @@ param([switch]$DryRun)
 $ErrorActionPreference = "Stop"
 . "$PSScriptRoot/../scripts/lib.ps1"
 
-Install-PdeConfig -Source "$PSScriptRoot/pde.toml" -Target (Join-Path $HOME ".config/mise/conf.d/pde.toml") -DryRun:$DryRun
+Install-PdeConfig -Source "$PSScriptRoot/config.toml" -Target (Join-Path $HOME ".config/mise/conf.d/pde.toml") -DryRun:$DryRun
 
 # Shims: small executables in one folder (<mise data>/shims), one per installed tool.
 # With the folder in the user PATH, programs that do not start from pwsh (editors, GUI apps, python
