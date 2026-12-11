@@ -78,7 +78,7 @@ ctrl-e = "go_to_input_end"
 # Shell integration: Ctrl+f = smart autocomplete, channel chosen from the command before the cursor.
 # A trigger matches when its words appear in order in the line. The first match wins,
 # so a command must not be listed under two channels.
-# Windows: Ctrl+r stays on fzf (windows/nushell/config.nu).
+# Windows nushell: tv init nu binds Ctrl+t (smart autocomplete) and Ctrl+r (history), not the keys above.
 [shell_integration]
 fallback_channel = "files"
 

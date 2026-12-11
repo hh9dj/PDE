@@ -20,7 +20,8 @@ starship = "latest"
 
 # --- Editor ---
 # Explicit backend: the registry lists vfox first, then aqua (prebuilt release).
-"aqua:neovim/neovim" = "latest"
+# Pinned to 0.12: the config uses vim.hl.on_yank, which 0.13 deprecates. Raise it after the yank fix.
+"aqua:neovim/neovim" = "0.12"
 
 # --- CLI tools (same as common/zsh) ---
 ripgrep = "latest"

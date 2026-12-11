@@ -42,18 +42,9 @@ $env.config.keybindings ++= [
     {name: history_prev, modifier: control, keycode: char_p, mode: [emacs vi_insert], event: {send: up}}
     {name: history_next, modifier: control, keycode: char_n, mode: [emacs vi_insert], event: {send: down}}
     {name: edit_in_editor, modifier: control, keycode: char_e, mode: [emacs vi_insert], event: {send: openeditor}}
-    # Ctrl+r: fzf over the history (newest first, no duplicates)
-    {
-        name: fzf_history
-        modifier: control
-        keycode: char_r
-        mode: [emacs vi_insert]
-        event: {
-            send: executehostcommand
-            cmd: "let sel = (history | get command | reverse | uniq | str join (char nl) | fzf --scheme=history --height=40% --reverse --prompt='history> ' --query (commandline) | str trim); if ($sel | is-not-empty) { commandline edit --replace $sel }"
-        }
-    }
 ]
+# tv keys: "tv init nu" (autoload, loaded after this file) binds Ctrl+t (smart autocomplete) and Ctrl+r (history).
+# Do not bind them here: a later binding wins, so the one here would be dead. Ctrl+f is left to nushell.
 
 # ALIASES
 alias gsw = git switch

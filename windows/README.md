@@ -72,7 +72,7 @@ Shared with NixOS (source in `common/`): `nvim`, `zellij` (config), `gemini` (in
 
 ## fzf
 
-- `Ctrl+r` (in `nushell\config.nu`): history search (newest first, no duplicates, current line as query).
+- No shell key of its own. `Ctrl+r` in nu is the tv history picker (`tv init nu`), and fzf is its search engine.
 
 ## zoxide
 
@@ -138,7 +138,7 @@ The shell for everything: alacritty, zellij panes, the setup commands, the gemin
 - Dependencies: `nu` (pinned to a minor version) and `carapace-bin` (completions), both from mise (`mise\config.toml`). Optional (skipped when missing): `starship`, `zoxide`, `tv`, `wt`, `mise`, `fzf`, `eza`, `bat`.
 - `setup nushell`: copies `nushell\config.nu` to `~\.config\nushell` and writes the init scripts (carapace, starship, tv, zoxide, wt, mise) to `~\.config\nushell\autoload`. nu loads them after `config.nu`, so no `<tool> init` process runs at start. Run it again after a tool upgrade or a change of `$env.PDE_MISE_ACTIVATE`. A tool without nu support has no file and is skipped.
 - `config.nu`: env vars (`XDG_CONFIG_HOME`, `EDITOR`/`VISUAL` = nvim, `BAT_THEME`, `BAT_CONFIG_PATH`, `RIPGREP_CONFIG_PATH`, `ZELLIJ_CONFIG_DIR`, `TELEVISION_CONFIG`, `CC` (zig wrapper, see nvim)), Catppuccin Latte colors for hints and syntax, the aliases, the keys and the setup commands.
-- Keys (emacs mode): `Ctrl+y` accept the hint, `Ctrl+o` next word of the hint, `Ctrl+Space` accept and run, `Ctrl+p`/`Ctrl+n` history search by the text before the cursor, `Ctrl+e` edit the line in nvim, `Ctrl+r` fzf history, `Tab` completion menu, `Ctrl+f` tv smart autocomplete (from the tv init script).
+- Keys (emacs mode): `Ctrl+y` accept the hint, `Ctrl+o` next word of the hint, `Ctrl+Space` accept and run, `Ctrl+p`/`Ctrl+n` history search by the text before the cursor, `Ctrl+e` edit the line in nvim, `Tab` completion menu. tv (from `tv init nu`): `Ctrl+t` smart autocomplete, `Ctrl+r` history. `Ctrl+f` is not bound.
 - Aliases: git (`gst`, `gaa`, `gcmsg`, `gd`, ...), eza (`ls`, `ll`, `la`, `lt`, `tree`), `cat` = bat, `grep` = rg, `rgrep`, `e`, `c`, `croot`, `dotconf`, `reload`, `task`, `pbench` (startup time, hyperfine).
 - Proxy (not in git): copy `nushell\local.example.nu` to `~\.config\nushell\autoload\local.nu` and set the values. nu loads that folder after `config.nu`. Programs started by `setup` and `install.nu` inherit the proxy.
 - Set `$env.PDE_DIR` before nu starts if the repo is not in `$HOME\PDE`.
@@ -189,7 +189,7 @@ tmux replacement with the same prefix and keys as `common/tmux/tmux.conf`.
 - `setup television`: copies `common\television\config.toml`, the common git channels, `nu-history` and `television\cable\` to `~\.config\television` (`config.nu` sets `TELEVISION_CONFIG`). The `zellij-sessions` channel runs in nu (`shell = "nu"`); the common channels run in tv's default Windows shell. Check: `tv list-channels`.
 - `config.toml` is shared with Nix (`common/television/default.nix` reads it and adds the Linux-only triggers): `ctrl-n`/`ctrl-j` next, `ctrl-p`/`ctrl-k` previous, `esc` quits, default channel `files`.
 - Channels: `files` (fd + bat), `dirs` (fd + eza), `zellij-sessions` (live sessions, `Enter` switches or attaches, `ctrl-x` then `kill`), and from `common/television/cable`: `git-branch`, `git-refs`, `git-log`, `git-diff`, `git-reflog`.
-- nu: `Ctrl+f` smart autocomplete (`tv init nu`, written by `setup nushell`, channel from the command: `cd` gives dirs, `nvim` gives files, `git push`/`git switch`/`wt switch`/`wt remove`/`wt merge` give branches, `git checkout`/`git merge`/`git rebase`/`git reset`/`git cherry-pick`/`git revert`/`git diff` give branches then commits). `Enter` inserts the branch name or the commit hash, `Ctrl+s` switches local/all. In `git-branch`, `Ctrl+x` opens the actions (checkout, merge...). `Ctrl+r` stays on fzf.
+- nu: `Ctrl+t` smart autocomplete (`tv init nu`, written by `setup nushell`, `Ctrl+f` is not bound in nu, channel from the command: `cd` gives dirs, `nvim` gives files, `git push`/`git switch`/`wt switch`/`wt remove`/`wt merge` give branches, `git checkout`/`git merge`/`git rebase`/`git reset`/`git cherry-pick`/`git revert`/`git diff` give branches then commits). `Enter` inserts the branch name or the commit hash, `Ctrl+s` switches local/all. In `git-branch`, `Ctrl+x` opens the actions (checkout, merge...). `Ctrl+r` is tv history in nu.
 
 ## mise
 
