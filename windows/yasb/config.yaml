@@ -78,8 +78,8 @@ widgets:
         use_shell: true
 
   # GlazeWM layout button: [N] normal, [U] ultrawide (big left/right gaps, windows in the middle).
-  # The state is read from the installed GlazeWM config. A click runs toggle-ultrawide.ps1
-  # (installed by setup_glazewm), which changes the gaps and reloads GlazeWM.
+  # The state is read from the installed GlazeWM config. A click runs toggle-ultrawide.nu
+  # (installed by "setup glazewm"), which changes the gaps and reloads GlazeWM.
   layout_toggle:
     type: "yasb.custom.CustomWidget"
     options:
@@ -93,7 +93,7 @@ widgets:
         return_format: "string"
         use_shell: true
       callbacks:
-        on_left: 'exec cmd /c pwsh -NoProfile -WindowStyle Hidden -File "%USERPROFILE%\.glzr\glazewm\toggle-ultrawide.ps1"'
+        on_left: 'exec cmd /c conhost --headless nu -n "%USERPROFILE%\.glzr\glazewm\toggle-ultrawide.nu"'
 
   clock:
     type: "yasb.clock.ClockWidget"

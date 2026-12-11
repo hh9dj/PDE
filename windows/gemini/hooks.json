@@ -4,7 +4,7 @@
             "hooks": [
                 {
                     "type": "command",
-                    "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"$HOME\\.config\\zellij\\attention.ps1\" completed"
+                    "command": "nu -n \"$HOME\\.config\\zellij\\attention.nu\" completed"
                 }
             ]
         }
@@ -15,7 +15,7 @@
             "hooks": [
                 {
                     "type": "command",
-                    "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"$HOME\\.config\\zellij\\attention.ps1\" waiting"
+                    "command": "nu -n \"$HOME\\.config\\zellij\\attention.nu\" waiting"
                 }
             ]
         }

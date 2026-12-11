@@ -1,6 +1,6 @@
 # Windows PDE
 
-Keyboard-driven developer environment on a locked-down Windows laptop. No WSL, no administrator rights: pwsh, scoop and mise only.
+Keyboard-driven developer environment on a locked-down Windows laptop. No WSL, no administrator rights: nu, scoop and mise only.
 
 ## Constraints
 
@@ -10,40 +10,52 @@ Keyboard-driven developer environment on a locked-down Windows laptop. No WSL, n
 
 ## Quick start
 
+nu must exist before `install.nu` runs. Install scoop and a first nu with the built-in Windows PowerShell, then everything else is nu:
+
 ```powershell
 git clone <repo-url> $HOME\PDE
-Copy-Item $HOME\PDE\windows\powershell\profile.ps1 $PROFILE -Force
-. $PROFILE
-setup_tools    # install.ps1: scoop apps, then the mise tools
-setup_all      # all configs (old files: <name>.bak-<timestamp>, 5 kept)
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
+irm get.scoop.sh | iex
+scoop install git nu
+nu $HOME\PDE\windows\install.nu    # scoop apps, then the mise tools (with the pinned nu)
+# sign out and in (PATH). When `nu --version` shows the mise version: scoop uninstall nu
 ```
 
-Update: `pde_pull`, then `setup_all`. List the commands: `setup_list`.
+Then the nu config, once by hand (the `setup` command is in `config.nu`). Open a new terminal (Alacritty starts nu) and run the rest:
+
+```nu
+nu -n ~/PDE/windows/nushell/setup.nu
+# new terminal:
+setup all       # all configs (old files: <name>.bak-<timestamp>, 5 kept)
+```
+
+Update: `pde-pull`, then `setup all`. List the commands: `setup list`.
 
 ## Install script
 
-`install.ps1` (run it with `setup_tools`, or `pwsh -ExecutionPolicy Bypass -File .\install.ps1 [-SkipMise]`). Safe to run again: installed apps are skipped.
+`install.nu` (run it with `setup tools`, or `nu windows\install.nu [--skip-mise]`). Safe to run again: installed apps are skipped.
 
-- Scoop: installs scoop if missing, adds the buckets `extras` and `nerd-fonts`, installs the apps of the list in the script.
-  - shell and terminal: `pwsh`, `alacritty`, `JetBrainsMono-NF`.
+- Scoop: installs scoop if missing (Windows PowerShell 5.1, built in), adds the buckets `extras` and `nerd-fonts`, installs the apps of the list in the script.
+  - terminal and font: `alacritty`, `JetBrainsMono-NF`.
   - CLI without a mise build: `eza`, `btop`, `mise`, `make`.
   - desktop: `glazewm`, `yasb`, `flow-launcher`, `autohotkey`.
-- mise (`mise\config.toml`): zellij, television, starship, neovim, ripgrep, fd, fzf, zoxide, bat, delta, jq, yazi, hyperfine, ast-grep, zig, deno, tree-sitter, and the nvim tools and language servers.
+- mise (`mise\config.toml`): nu (pinned to a minor version), carapace, zellij, television, starship, neovim, ripgrep, fd, fzf, zoxide, bat, delta, jq, yazi, hyperfine, ast-grep, zig, deno, tree-sitter, and the nvim tools and language servers.
 - User variables: `EDITOR`, `VISUAL` = nvim, `ZELLIJ_CONFIG_DIR`.
-- mise: runs `mise\setup.ps1`, then `mise install` (the tools of `mise\config.toml`), then `mise\setup.ps1` again to create the shims. `-SkipMise` skips this part. `node` must be in your global mise config (npm backend).
+- mise: runs `mise\setup.nu`, then `mise install` (the tools of `mise\config.toml`), then `mise\setup.nu` again to create the shims. `--skip-mise` skips this part. `node` must be in your global mise config (npm backend).
 - A failed app is listed at the end. Check the proxy, then run the script again.
 
 ## Commands
 
-- `setup_<tool>`: profile, nushell, zellij, starship, alacritty, git, television, gemini, bat, ripgrep, mise, nvim, glazewm, yasb, worktrunk, yazi, flow. `-DryRun` shows the changes.
-- `setup_all`: all of them. `setup_tools`: `install.ps1`. `setup_list`, `pde_pull`, `pde_init_cache` (PowerShell init cache).
-- `keep_awake [-Display] [-Minutes n]`: blocks Windows sleep (`scripts\keep-awake.ps1`). Run it in its own zellij pane and keep the pwsh process alive. Detaching zellij is fine. Ctrl+C releases it. Check with `powercfg /requests`. Administrator sleep policies are not bypassed.
-- Backups: `<name>.bak-<timestamp>`, the 5 newest are kept (`$env:PDE_KEEP_BACKUPS` changes it).
-- Shared helpers for the setup scripts: `scripts\lib.ps1` (`Install-PdeConfig`).
+- `setup <tool>`: alacritty, bat, flow-launcher, gemini, git, glazewm, mise, nushell, nvim, ripgrep, starship, television, worktrunk, yasb, yazi, zellij. It runs `windows\<tool>\setup.nu`. `--dry-run` shows the changes (`setup zellij --dry-run`).
+- `setup all`: all of them. `setup tools`: `install.nu`. `setup list`, `pde-pull`.
+- `keep-awake [--display] [--minutes n]`: blocks Windows sleep (`scripts\keep-awake.ps1`, run by the built-in Windows PowerShell: nu cannot call the Win32 API). Run it in its own zellij pane and keep the process alive. Detaching zellij is fine. Ctrl+C releases it. Check with `powercfg /requests`. Administrator sleep policies are not bypassed.
+- Backups: `<name>.bak-<timestamp>`, the 5 newest are kept (`$env.PDE_KEEP_BACKUPS` changes it).
+- Shared helpers for the setup scripts: `scripts\lib.nu` (`install-pde-config`, user variables through `reg`). Self-check: `nu windows\scripts\lib-test.nu`.
+- User variables are written to `HKCU\Environment` with `reg`. `reg` does not tell running programs: programs started from Explorer (launcher, GlazeWM) see a new variable after a sign-out and sign-in.
 
 ## Tools
 
-- Shell: `powershell` (profile, setup commands), `starship`, `fzf`, `television`, `zoxide`.
+- Shell: `nu` (config, setup commands), `starship`, `fzf`, `television`, `zoxide`.
 - Terminal and multiplexer: `alacritty`, `zellij`.
 - Editor and agent: `nvim`, `gemini`.
 - CLI: `git` (with `delta`), `worktrunk` (git worktrees), `bat`, `eza`, `fd`, `ripgrep`, `jq`, `btop`, `yazi`.
@@ -56,36 +68,19 @@ Shared with NixOS (source in `common/`): `nvim`, `zellij` (config), `gemini` (in
 ## Config locations
 
 - `~\.config`: yazi, yasb, zellij, starship, git, television, bat, ripgrep, nvim, mise (`conf.d`), zig wrapper.
-- Tool default (no XDG support or company managed): alacritty `%APPDATA%`, worktrunk `%APPDATA%`, glazewm `~\.glzr`, gemini `~\.gemini`, Flow Launcher, `$PROFILE`.
-
-## PowerShell
-
-PowerShell 7 profile (mirrors `common/zsh`) and the `setup_*` commands.
-
-- Dependencies: `pwsh` 7, `git`, `scoop`. Execution policy `RemoteSigned` or looser. Optional (skipped when missing): `starship`, `mise`, `zoxide`, `fzf`, `tv`, `eza`, `bat`, `zellij`, `nvim`.
-- Setup: see Quick start. Or set `$env:PDE_DIR` before the profile loads, if the repo is not in `$HOME\PDE`.
-- Proxy (not in git): copy `powershell\local.example.ps1` to `local.ps1` next to `$PROFILE` and set the values. The profile loads it first.
-- Environment: `XDG_CONFIG_HOME`, `EDITOR`/`VISUAL` = nvim, `BAT_THEME`, `BAT_CONFIG_PATH`, `RIPGREP_CONFIG_PATH`, `ZELLIJ_CONFIG_DIR`, `TELEVISION_CONFIG`, `CC` (zig wrapper, see nvim).
-- PSReadLine: Emacs keys, Catppuccin Latte colors, inline history prediction. `Ctrl+y` accept suggestion, `Ctrl+Space` accept and run, `Ctrl+o` next word, `Ctrl+p`/`Ctrl+n` prefix history search, `Ctrl+e` edit in nvim, `Tab` menu completion.
-- Integrations: starship, mise (`activate`, opt-in), worktrunk (`wt`), zoxide (`cd`), tv (`Ctrl+f`), fzf (`Ctrl+r`).
-- Init cache: the profile does not run `<tool> init` at each start. `powershell\init-cache.ps1` writes the init scripts once to `%LOCALAPPDATA%\pde\init` (`$env:PDE_INIT_CACHE` changes it), and the profile dot-sources them. A missing tool has no file and is skipped.
-  - Created at the first start, and by `setup_profile` and `setup_television` (the tv init script holds the `Ctrl+f` keybinding of the tv config). Run `pde_init_cache` again after a tool upgrade (scoop, mise) or a change of `$env:PDE_MISE_ACTIVATE`.
-  - Startup time: `pbench` (hyperfine).
-- Aliases: git (`gst`, `gaa`, `gcmsg`, `gd`, ...), eza (`ls`, `ll`, `la`, `lt`, `tree`), `cat` = bat, `grep` = rg, `rgrep`, `e`, `c`, `..`, `croot`, `dotconf`, `reload`.
-- Defaults changed: the built-in aliases `gl`, `gp`, `ls`, `cat` are removed. `cd` is zoxide.
+- Tool default (no XDG support or company managed): alacritty `%APPDATA%`, worktrunk `%APPDATA%`, glazewm `~\.glzr`, gemini `~\.gemini`, Flow Launcher, nu `%APPDATA%\nushell`.
 
 ## fzf
 
-- Setup: `setup_profile` installs `fzf\fzf.ps1` next to `$PROFILE`. The profile loads it.
-- `Ctrl+r`: history search (newest first, no duplicates, current line as query). Replaces the PSReadLine reverse search.
+- `Ctrl+r` (in `nushell\config.nu`): history search (newest first, no duplicates, current line as query).
 
 ## zoxide
 
-No config. The profile loads `zoxide init powershell --cmd cd` (init cache) last, so `cd` jumps to ranked directories.
+No config. The init script (`zoxide init nushell --cmd cd`, in `vendor\autoload`) makes `cd` jump to ranked directories.
 
 ## eza
 
-No config. The profile defines `ls`, `ll`, `la`, `lla`, `lt`, `tree` and removes the PowerShell alias `ls`.
+No config. `config.nu` defines `ls`, `ll`, `la`, `lla`, `lt`, `tree` (they replace the nu `ls`: text output instead of a table).
 
 ## fd
 
@@ -100,12 +95,12 @@ No config.
 File manager. Config source: `common/yazi/conf` (shared with NixOS). GlazeWM `Alt e` opens it in alacritty.
 
 - Dependencies: `yazi`, `git` (scoop). yazi needs `file(1)`: the `file.exe` of Git for Windows, not the scoop `file` package.
-- `setup_yazi`: copies `common/yazi/conf` to `~\.config\yazi` and sets the user variables `YAZI_CONFIG_HOME` (yazi reads `%APPDATA%\yazi\config` by default) and `YAZI_FILE_ONE` (`~\scoop\apps\git\current\usr\bin\file.exe`). Open a new terminal after the first run.
+- `setup yazi`: copies `common/yazi/conf` to `~\.config\yazi` and sets the user variables `YAZI_CONFIG_HOME` (yazi reads `%APPDATA%\yazi\config` by default) and `YAZI_FILE_ONE` (`~\scoop\apps\git\current\usr\bin\file.exe`). Open a new terminal after the first run.
 - Platform rule for the shared config: Linux-only entries carry `for = "linux"` (the `y` binding with `wl-copy`). On Windows `y` stays the default yank.
 
 ## ripgrep
 
-- `setup_ripgrep`: copies `ripgrep\config` to `~\.config\ripgrep\config` (the profile sets `RIPGREP_CONFIG_PATH`).
+- `setup ripgrep`: copies `ripgrep\config` to `~\.config\ripgrep\config` (`config.nu` sets `RIPGREP_CONFIG_PATH`).
 - `--smart-case`, `--hidden`, `--glob=!.git/`.
 - `grep` = `rg --color=auto` (ripgrep flags, not GNU grep).
 - `rgrep` = `rg --no-ignore --hidden` (also ignored files).
@@ -113,15 +108,15 @@ File manager. Config source: `common/yazi/conf` (shared with NixOS). GlazeWM `Al
 ## bat
 
 - Needs `bat` 0.25+ (the theme `Catppuccin Latte` is built in).
-- `setup_bat`: copies `bat\config` to `~\.config\bat\config` (the profile sets `BAT_CONFIG_PATH`).
-- `cat` = `bat --paging=never`. The PowerShell alias `cat` (Get-Content) is removed.
+- `setup bat`: copies `bat\config` to `~\.config\bat\config` (`config.nu` sets `BAT_CONFIG_PATH`).
+- `cat` = `bat --paging=never`. `cat` replaces the nu `cat` (open).
 
 ## git and delta
 
 Extra global config. The company `~/.gitconfig` is not touched and wins on conflicts.
 
 - Dependencies: `git`, `delta` 0.20+ (scoop). The pager (`core.pager = delta`) comes from the company config.
-- `setup_git`: copies `git\config` to `~\.config\git\config`. Check: `git config --global --list --show-origin`.
+- `setup git`: copies `git\config` to `~\.config\git\config`. Check: `git config --global --list --show-origin`.
 - `user.name = khalil hadji`.
 - delta: `navigate`, `side-by-side`, `light`, `syntax-theme = Catppuccin Latte`.
 - `merge.conflictstyle = diff3`, `diff.colorMoved = default`.
@@ -131,25 +126,29 @@ Extra global config. The company `~/.gitconfig` is not touched and wins on confl
 
 Prompt. Mirrors `common/starship/default.nix`.
 
-- `setup_starship`: copies `starship\starship.toml` to `~\.config\starship.toml`.
+- `setup starship`: copies `starship\starship.toml` to `~\.config\starship.toml`.
 - Palette `catppuccin_latte`. Two lines: directory, git, fill, languages and duration on the right, prompt character below.
 - `command_timeout = 1000`. gcloud module off. Emoji git status symbols.
-- pwsh: the profile loads `starship init powershell --print-full-init` from the init cache (see PowerShell).
+- nu: `setup nushell` writes `starship init nu` to `vendor\autoload`.
 
 ## nushell
 
-Interactive shell in alacritty. pwsh stays for zellij, gemini hooks, the `setup_*` commands and agents.
+The shell for everything: alacritty, zellij panes, the setup commands, the gemini hooks. Mirrors `common/zsh`.
 
 - Dependencies: `nu` (pinned to a minor version) and `carapace-bin` (completions), both from mise (`mise\config.toml`). Optional (skipped when missing): `starship`, `zoxide`, `tv`, `wt`, `mise`, `fzf`, `eza`, `bat`.
-- `setup_nushell`: copies `nushell\config.nu` to `%APPDATA%\nushell` and writes the init scripts to `%APPDATA%\nushell\vendor\autoload`. Run it again after a tool upgrade. `mise` needs `$env:PDE_MISE_ACTIVATE`.
-- `config.nu`: env vars, the same aliases as the pwsh profile, `Ctrl+r` = fzf history. `setup [tool]` runs `setup_<tool>` in pwsh.
-- nu is not bash: no `&&` (use `;`), `$env.FOO = "x"` instead of `export`, `save` instead of `>`.
-- Startup time: `pbench` (hyperfine).
+- `setup nushell`: copies `nushell\config.nu` to `%APPDATA%\nushell` and writes the init scripts (carapace, starship, tv, zoxide, wt, mise) to `%APPDATA%\nushell\vendor\autoload`. nu loads them after `config.nu`, so no `<tool> init` process runs at start. Run it again after a tool upgrade or a change of `$env.PDE_MISE_ACTIVATE`. A tool without nu support has no file and is skipped.
+- `config.nu`: env vars (`XDG_CONFIG_HOME`, `EDITOR`/`VISUAL` = nvim, `BAT_THEME`, `BAT_CONFIG_PATH`, `RIPGREP_CONFIG_PATH`, `ZELLIJ_CONFIG_DIR`, `TELEVISION_CONFIG`, `CC` (zig wrapper, see nvim)), Catppuccin Latte colors for hints and syntax, the aliases, the keys and the setup commands.
+- Keys (emacs mode): `Ctrl+y` accept the hint, `Ctrl+o` next word of the hint, `Ctrl+Space` accept and run, `Ctrl+p`/`Ctrl+n` history search by the text before the cursor, `Ctrl+e` edit the line in nvim, `Ctrl+r` fzf history, `Tab` completion menu, `Ctrl+f` tv smart autocomplete (from the tv init script).
+- Aliases: git (`gst`, `gaa`, `gcmsg`, `gd`, ...), eza (`ls`, `ll`, `la`, `lt`, `tree`), `cat` = bat, `grep` = rg, `rgrep`, `e`, `c`, `croot`, `dotconf`, `reload`, `task`, `pbench` (startup time, hyperfine).
+- Proxy (not in git): copy `nushell\local.example.nu` to `%APPDATA%\nushell\autoload\local.nu` and set the values. nu loads that folder after `config.nu`. Programs started by `setup` and `install.nu` inherit the proxy.
+- Set `$env.PDE_DIR` before nu starts if the repo is not in `$HOME\PDE`.
+- nu is not bash: no `&&` (use `;`), `$env.FOO = "x"` instead of `export`, `save` instead of `>`, `(cmd)` instead of `$(cmd)`.
+- Windows PowerShell 5.1 (built in) is used in two places only: the scoop install and `keep-awake`.
 
 ## alacritty
 
 - Dependencies: `alacritty`, `nu`, font `JetBrainsMono-NF`.
-- `setup_alacritty`: copies `alacritty\alacritty.toml` to `%APPDATA%\alacritty` (alacritty has no XDG support on Windows).
+- `setup alacritty`: copies `alacritty\alacritty.toml` to `%APPDATA%\alacritty` (alacritty has no XDG support on Windows).
 - Catppuccin Latte colors (ANSI black is `#5c5f77` so secondary text stays readable).
 - Shell `nu`. Font JetBrainsMono Nerd Font 16. Padding 180 x 90. Scrollback 10000 lines. `TERM = xterm-256color`.
 - `Shift+Enter` and `Alt+Enter` send CSI-u sequences (new line in gemini).
@@ -158,11 +157,11 @@ Interactive shell in alacritty. pwsh stays for zellij, gemini hooks, the `setup_
 
 tmux replacement with the same prefix and keys as `common/tmux/tmux.conf`.
 
-- Dependencies: `zellij`, `pwsh` 7, `nvim` (scrollback editor), `tv` (`Ctrl a`, `s` and `tv zellij-sessions`).
-- `setup_zellij`: copies `common\zellij\config.kdl` (shared with NixOS) and `zellij\layouts\` to `~\.config\zellij` (the profile sets `ZELLIJ_CONFIG_DIR`). Check: `zellij setup --check`.
+- Dependencies: `zellij`, `nu`, `nvim` (scrollback editor), `tv` (`Ctrl a`, `s` and `tv zellij-sessions`).
+- `setup zellij`: copies `common\zellij\config.kdl` (shared with NixOS, `default_shell` becomes `nu`) and `zellij\layouts\` to `~\.config\zellij` (`config.nu` sets `ZELLIJ_CONFIG_DIR`). Check: `zellij setup --check`.
 - Tab notifications: plugin [zellij-attention](https://github.com/KiryuuLight/zellij-attention) v0.3.1 (background, no pane, `load_plugins` in `config.kdl`).
-  - zellij downloads it from the pinned release URL in `config.kdl` on the first start and caches it. Behind the proxy, zellij needs `HTTPS_PROXY` in its environment (set it as a user variable if zellij starts outside the profile). Errors are in the zellij log.
-  - `setup_zellij` copies `zellij\attention.ps1` to `~\.config\zellij`. The gemini hooks call it (see gemini). The tab name gets `⏳` (gemini waits for a tool approval) or `✅` (gemini is done). Focusing the pane clears it. No icon for the pane that has focus.
+  - zellij downloads it from the pinned release URL in `config.kdl` on the first start and caches it. Behind the proxy, zellij needs `HTTPS_PROXY` in its environment (set it as a user variable if zellij starts outside nu). Errors are in the zellij log.
+  - `setup zellij` copies `zellij\attention.nu` to `~\.config\zellij`. The gemini hooks call it (see gemini). The tab name gets `⏳` (gemini waits for a tool approval) or `✅` (gemini is done). Focusing the pane clears it. No icon for the pane that has focus.
   - First start: accept the plugin permission prompt.
   - Manual test: `zellij pipe --name "zellij-attention::waiting::<pane id>"` from another pane.
   - New plugin version: change the URL in `config.kdl`.
@@ -177,35 +176,35 @@ tmux replacement with the same prefix and keys as `common/tmux/tmux.conf`.
   - Inside zellij: `zellij action switch-session <name> --layout <layout>`.
   - Existing session: `zellij attach <name>`, or `tv zellij-sessions` (Enter switches inside zellij, attaches outside).
 - Layouts in `zellij\layouts\`. Each one sets its start folder with `cwd` (`~` is the home folder), so it works from any directory.
-  - `dots`: `cwd "~/PDE"`. Tabs `editor` (nvim), `shell-prompt`, `coding-agent` (gemini), bar at the bottom. nvim and gemini run in `pwsh -NoExit`: quitting them leaves a shell in the pane.
+  - `dots`: `cwd "~/PDE"`. Tabs `editor` (nvim), `shell-prompt`, `coding-agent` (gemini), bar at the bottom. nvim and gemini run in `nu -e`: quitting them leaves a shell in the pane.
   - `template`: same tabs, `cwd "~"`. Copy it to `<name>.kdl` and set `cwd` for a new project.
 - Defaults changed:
   - Theme `pde-latte` (`catppuccin-latte` with grey pane frames). Full pane frames (4 borders); the focused pane's frame is dark grey, the others very light grey. `session_serialization false`, `pane_viewport_serialization false` (no resurrectable sessions).
-  - `default_shell "pwsh"`, `default_mode "locked"`, `default_layout "compact"`, `keybinds clear-defaults=true`.
+  - `default_shell "nu"`, `default_mode "locked"`, `default_layout "compact"`, `keybinds clear-defaults=true`.
   - `pane_frames false`, `simplified_ui true`, `scroll_buffer_size 100000`, `on_force_close "detach"`, no tips or release notes.
 
 ## television (tv)
 
 - Dependencies: `tv` (scoop: `television`), `fd`, `bat`, `eza`, `zellij`, `git`.
-- `setup_television`: copies `common\television\config.toml`, the common git channels and `television\cable\` to `~\.config\television` (the profile sets `TELEVISION_CONFIG`). Check: `tv list-channels`.
+- `setup television`: copies `common\television\config.toml`, the common git channels, `nu-history` and `television\cable\` to `~\.config\television` (`config.nu` sets `TELEVISION_CONFIG`). The `zellij-sessions` channel runs in nu (`shell = "nu"`); the common channels run in tv's default Windows shell. Check: `tv list-channels`.
 - `config.toml` is shared with Nix (`common/television/default.nix` reads it and adds the Linux-only triggers): `ctrl-n`/`ctrl-j` next, `ctrl-p`/`ctrl-k` previous, `esc` quits, default channel `files`.
 - Channels: `files` (fd + bat), `dirs` (fd + eza), `zellij-sessions` (live sessions, `Enter` switches or attaches, `ctrl-x` then `kill`), and from `common/television/cable`: `git-branch`, `git-refs`, `git-log`, `git-diff`, `git-reflog`.
-- Profile: `Ctrl+f` smart autocomplete (`tv init power-shell`, from the init cache, channel from the command: `cd` gives dirs, `nvim` gives files, `git push`/`git switch`/`wt switch`/`wt remove`/`wt merge` give branches, `git checkout`/`git merge`/`git rebase`/`git reset`/`git cherry-pick`/`git revert`/`git diff` give branches then commits). `Enter` inserts the branch name or the commit hash, `Ctrl+s` switches local/all. In `git-branch`, `Ctrl+x` opens the actions (checkout, merge...). `Ctrl+r` stays on fzf.
+- nu: `Ctrl+f` smart autocomplete (`tv init nu`, written by `setup nushell`, channel from the command: `cd` gives dirs, `nvim` gives files, `git push`/`git switch`/`wt switch`/`wt remove`/`wt merge` give branches, `git checkout`/`git merge`/`git rebase`/`git reset`/`git cherry-pick`/`git revert`/`git diff` give branches then commits). `Enter` inserts the branch name or the commit hash, `Ctrl+s` switches local/all. In `git-branch`, `Ctrl+x` opens the actions (checkout, merge...). `Ctrl+r` stays on fzf.
 
 ## mise
 
 - Dependencies: `mise` (scoop), `node` in your global mise config (for the npm tools).
-- `setup_mise`: copies `mise\config.toml` to `~\.config\mise\conf.d\pde.toml` and adds the shims dir to the user PATH. `install.ps1` runs it and `mise install`. By hand: `setup_mise`, `mise install` (through the company npm registry), `setup_mise` again to create the shims of the new tools.
+- `setup mise`: copies `mise\config.toml` to `~\.config\mise\conf.d\pde.toml` and adds the shims dir to the user PATH. `install.nu` runs it and `mise install`. By hand: `setup mise`, `mise install` (through the company npm registry), `setup mise` again to create the shims of the new tools.
 - Your `~\.config\mise\config.toml` is not changed.
 - `config.toml`: `lazysql` and `worktrunk` (GitHub release), and the nvim tools, language servers, formatters, and linters (mise registry, GitHub releases, and npm backend).
-- pwsh: the shims dir in the user PATH gives the tools. Optional: set `$env:PDE_MISE_ACTIVATE = "1"` in `local.ps1`, then `pde_init_cache`, to load `mise activate pwsh` (per-directory tools and env vars of `mise.toml`). It runs `mise hook-env` at each prompt, so the prompt is slower.
+- nu: the shims dir in the user PATH gives the tools. Optional: set `$env.PDE_MISE_ACTIVATE = "1"` in `local.nu`, then `setup nushell`, to load `mise activate nu` (per-directory tools and env vars of `mise.toml`). It runs `mise hook-env` at each prompt, so the prompt is slower.
 - Other programs (GUI apps, `cmd.exe`, python subprocesses): the shims dir (`%LOCALAPPDATA%\mise\shims`) is first in the user PATH.
 
 ## nvim
 
 Config source: `common/nvim/config` (shared with NixOS).
 
-- Dependencies: `nvim` 0.12+, `git`, `rg`, `fd`, `make`, `deno`, `zig`, `tree-sitter` (scoop, `install.ps1`).
+- Dependencies: `nvim` 0.12+, `git`, `rg`, `fd`, `make`, `deno`, `zig`, `tree-sitter` (scoop, `install.nu`).
 - Tools, language servers, formatters, and linters (`mise\config.toml`, needs `node` for npm packages):
   - tools: `deno`, `tree-sitter`, `just`.
   - language servers: `lua-language-server`, `just-lsp`, `harper-ls`, `tinymist`, `ruff`, `marksman`, `taplo`, `bash-language-server`, `dockerfile-language-server-nodejs`, `pyright`, `typescript`, `@typescript/native-preview` (`tsgo`), `@vue/language-server`, `vscode-langservers-extracted`, `yaml-language-server`, `postgres-language-server`, `biome`.
@@ -214,9 +213,9 @@ Config source: `common/nvim/config` (shared with NixOS).
 - Every server listed in `lua/plugins/lsp-config.lua` must be installed. A missing one shows an error when you open its file type.
 - Setup:
 
-```powershell
-setup_nvim     # config to ~\.config\nvim, zig wrapper (nvim\zig-cc.cmd) to ~\.config\zig-cc, user variable XDG_CONFIG_HOME
-setup_mise
+```nu
+setup nvim     # config to ~\.config\nvim, zig wrapper (nvim\zig-cc.cmd) to ~\.config\zig-cc, user variable XDG_CONFIG_HOME
+setup mise
 mise install
 nvim           # lazy.nvim installs the plugins
 ```
@@ -233,10 +232,10 @@ nvim           # lazy.nvim installs the plugins
 
 Git worktree manager (`wt`). One worktree per sub-task, each in its own zellij tab. Config: `worktrunk\config.toml`.
 
-- Dependencies: `worktrunk` (mise, GitHub release, `install.ps1`), Git for Windows (scoop `git`, hooks run with its bash), git 2.43+.
-- `setup_worktrunk`: copies `config.toml` to `%APPDATA%\worktrunk\config.toml` (worktrunk does not read `XDG_CONFIG_HOME` on Windows).
-- pwsh: the profile loads `wt config shell init powershell` (init cache). The `wt` function changes the directory after `wt switch`.
-  - Windows Terminal also has a `wt.exe` alias (`WindowsApps`). The init cache sets `$env:WORKTRUNK_BIN` to the real binary. After a worktrunk upgrade that changes its path, run `pde_init_cache`.
+- Dependencies: `worktrunk` (mise, GitHub release, `install.nu`), Git for Windows (scoop `git`, hooks run with its bash), git 2.43+.
+- `setup worktrunk`: copies `config.toml` to `%APPDATA%\worktrunk\config.toml` (worktrunk does not read `XDG_CONFIG_HOME` on Windows).
+- nu: `setup nushell` writes `wt config shell init nu` (if your worktrunk version supports nu). The `wt` function changes the directory after `wt switch`.
+  - Windows Terminal also has a `wt.exe` alias (`WindowsApps`). The init script sets `$env.WORKTRUNK_BIN` to the real binary. After a worktrunk upgrade that changes its path, run `setup nushell`.
 - Worktree path: `..\<repo>.<branch>` (default). Relative uv path dependencies (`../mylib`) still resolve.
 - User hooks (all repositories, no approval):
   - `pre-start`: `wt step copy-ignored` copies local gitignored files (`.env`, local config). Dependency folders (`.venv`, `node_modules`), build output (`dist/`) and caches are excluded. A copied `.venv` contains absolute paths, and NTFS has no reflinks, so copies are slow.
@@ -249,7 +248,7 @@ Branch model: one feature branch per PR. Each sub-task is a worktree branch base
 
 Start a feature (tab 1, main checkout):
 
-```powershell
+```nu
 git switch main; git pull
 git switch -c feat/login          # tab 1 stays on feat/login, keep it clean
 ```
@@ -265,7 +264,7 @@ One tab per sub-task:
 
 Merge a finished sub-task (from its worktree, after review and tests):
 
-```powershell
+```nu
 wt merge feat/login               # squash, rebase onto feat/login, fast-forward feat/login, remove the worktree
 ```
 
@@ -276,7 +275,7 @@ wt merge feat/login               # squash, rebase onto feat/login, fast-forward
 
 Open the PR (tab 1):
 
-```powershell
+```nu
 git fetch; git rebase origin/main # wt merge never fetches or pushes
 git push -u origin feat/login
 gh pr create --fill               # or the link printed by git push
@@ -290,17 +289,17 @@ gh pr create --fill               # or the link printed by git push
 
 ## gemini
 
-- Dependencies: `gemini` (company install, checked with 0.67.0), `pwsh` 7, `nvim`.
-- `setup_gemini` (runs `gemini\apply.ps1`, `-DryRun` works). The gemini config files live in `gemini\`: `settings.json`, `keybindings.json`, `catppuccin-latte.json`, `hooks.json`. It merges into `~\.gemini` and never replaces company config:
+- Dependencies: `gemini` (company install, checked with 0.67.0), `nu`, `nvim`.
+- `setup gemini` (runs `gemini\setup.nu`, `--dry-run` works). The gemini config files live in `gemini\`: `settings.json`, `keybindings.json`, `catppuccin-latte.json`, `hooks.json`. It merges into `~\.gemini` and never replaces company config:
   - `settings.json`: only `ui.customThemes.CatppuccinLatte`, `ui.theme` and `general.preferredEditor` (values from `gemini\settings.json`). It also adds `mcpServers.nushell` (`nu --mcp -n`, built into nu). `-n` skips `config.nu`, so the agent gets plain nu without your aliases (`ls` = eza, `cat` = bat). The server has no sandbox and runs with your permissions: do not set `trust` for it. Other MCP servers stay.
   - `keybindings.json`: adds the missing entries of `gemini\keybindings.json`.
-  - `hooks`: merges `gemini\hooks.json`. `AfterAgent` and `Notification` (`ToolPermission`) run `~\.config\zellij\attention.ps1` for the zellij tab notifications. Needs `setup_zellij`. PDE hook groups (command with `zellij\attention.ps1`) are replaced, company hook groups stay.
+  - `hooks`: merges `gemini\hooks.json`. `AfterAgent` and `Notification` (`ToolPermission`) run `nu -n ~\.config\zellij\attention.nu` for the zellij tab notifications. Needs `setup zellij`. PDE hook groups (command with `zellij\attention.nu`, or the old `attention.ps1`) are replaced, company hook groups stay.
   - `GEMINI.md` (from `AGENTS.md`) and `skills/`: copied from `common/ai-harness` (shared with NixOS). Each skill folder is installed on its own so company or other skills in `~\.gemini\skills` stay.
 - Run it again after a company update resets the files.
 - Keys:
   - `ctrl+y`: accept completion (the default YOLO toggle on `ctrl+y` is removed).
   - `ctrl+n` / `ctrl+p`: down / up in lists and dialogs.
-  - `ctrl+e`: open the prompt in nvim, like `Ctrl+e` in pwsh (the default end-of-line on `ctrl+e` is removed, `End` still works).
+  - `ctrl+e`: open the prompt in nvim, like `Ctrl+e` in nu (the default end-of-line on `ctrl+e` is removed, `End` still works).
   - Defaults kept: `ctrl+g` prompt in nvim, `shift+tab` approval modes.
 - Not changed: `policies/`, `extensions/`, `.env`, auth, security, telemetry, `mcp` settings, company hooks.
 
@@ -311,12 +310,12 @@ Tiling window manager. Mirrors `nixos/hyprland` with `Alt` as the modifier (Wind
 - Dependencies: `glazewm`, `yasb`, `alacritty`, `yazi`, Chrome.
 - Setup: start GlazeWM once, then:
 
-```powershell
-setup_glazewm                           # config.yaml and toggle-ultrawide.ps1 to ~\.glzr\glazewm
-setup_glazewm -Ultrawide [-SideGap 1200] # left/right gaps keep windows in the middle
+```nu
+setup glazewm                              # config.yaml and toggle-ultrawide.nu to ~\.glzr\glazewm
+setup glazewm --ultrawide [--side-gap 1200] # left/right gaps keep windows in the middle
 ```
 
-- Layout switch without setup: the YASB button `[N]`/`[U]` runs `toggle-ultrawide.ps1`. It changes the left/right gaps of the installed config (30px or 1200px) and reloads GlazeWM. `setup_glazewm` resets the layout.
+- Layout switch without setup: the YASB button `[N]`/`[U]` runs `toggle-ultrawide.nu` (through `conhost --headless`, so no console window shows). It changes the left/right gaps of the installed config (30px or 1200px) and reloads GlazeWM. `setup glazewm` resets the layout.
 
 - Reload: `Alt Shift R`. Set Chrome as default browser in Windows Settings.
 - Keys:
@@ -335,7 +334,7 @@ setup_glazewm -Ultrawide [-SideGap 1200] # left/right gaps keep windows in the m
 Status bar. Light theme (Catppuccin Latte), integrated with GlazeWM.
 
 - Dependencies: `yasb` (scoop: `extras/yasb`), font `JetBrainsMono-NF`, `glazewm`.
-- `setup_yasb`: copies `yasb\config.yaml` and `styles.css` to `~\.config\yasb`. YASB reloads them on its own. GlazeWM starts it (`yasbc start`) and stops it.
+- `setup yasb`: copies `yasb\config.yaml` and `styles.css` to `~\.config\yasb`. YASB reloads them on its own. GlazeWM starts it (`yasbc start`) and stops it.
 - Left: GlazeWM workspaces (focused one in blue), icon of the focused app, its state `[F]` floating or `[T]` tiling (read every second from `glazewm query focused`).
 - Center: date and time (click: calendar).
 - Right: layout button `[N]` normal or `[U]` ultrawide (click: switch, see glazewm), CPU, memory, keyboard layout, battery (hidden without battery, click: time remaining), volume (click: audio menu).
@@ -345,6 +344,6 @@ Status bar. Light theme (Catppuccin Latte), integrated with GlazeWM.
 ## flow-launcher
 
 - Dependencies: `flow-launcher` (scoop), font `JetBrainsMono-NF`. Start it once so `Settings.json` exists.
-- `setup_flow` (runs `flow-launcher\setup.ps1`): stops Flow Launcher, changes only the keys below in `Settings.json` (backup first), starts it again.
+- `setup flow-launcher` (runs `flow-launcher\setup.nu`): stops Flow Launcher, changes only the keys below in `Settings.json` (backup first), starts it again.
 - Hotkey `Alt d`. Next / previous: `Ctrl n` / `Ctrl j`, `Ctrl p` / `Ctrl k`. Start with Windows.
 - Default theme. 8 results, 600px wide, JetBrainsMono Nerd Font, no animation, shadow, clock or date.

@@ -1,4 +1,4 @@
-# worktrunk user config (Windows). Installed by setup_worktrunk to %APPDATA%\worktrunk\config.toml.
+# worktrunk user config (Windows). Installed by "setup worktrunk" to %APPDATA%\worktrunk\config.toml.
 # User hooks need no approval and apply to every repository. They run with bash from Git for Windows.
 # Default worktree path: ../<repo>.<branch> (siblings of the repository).
 # Relative uv path dependencies such as ../mylib keep working from a worktree.
@@ -30,6 +30,11 @@ if [ -f uv.lock ]; then uv sync --frozen; fi
 if [ -f pnpm-lock.yaml ]; then pnpm install --frozen-lockfile
 elif [ -f package-lock.json ]; then npm install --prefer-offline --no-audit --no-fund; fi
 """
+# Rename the tab of the pane that ran wt switch. rename-tab alone renames the focused tab,
+# which is a different one when the focus moved while the hook ran. If the lookup fails, nothing is renamed.
 zellij-tab = """
-if [ -n "$ZELLIJ" ]; then zellij action rename-tab "{{ branch }}"; fi
+if [ -n "$ZELLIJ" ] && [ -n "$ZELLIJ_PANE_ID" ]; then
+  tab_id=$(nu -n -c 'zellij action list-panes --tab --json | from json | where id == ($env.ZELLIJ_PANE_ID | into int) and is_plugin == false | get 0?.tab_id? | default ""')
+  if [ -n "$tab_id" ]; then zellij action rename-tab --tab-id "$tab_id" "{{ branch }}"; fi
+fi
 """

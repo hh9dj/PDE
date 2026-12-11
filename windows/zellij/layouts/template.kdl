@@ -12,11 +12,11 @@ layout {
         }
     }
 
-    // Programs start inside pwsh with -NoExit: closing nvim or gemini drops into the shell
-    // of the same pane (with the profile loaded), like in tmux.
+    // Programs start inside nu with -e: closing nvim or gemini drops into the shell
+    // of the same pane (with the config loaded), like in tmux.
     tab name="editor" focus=true {
-        pane command="pwsh" {
-            args "-NoLogo" "-NoExit" "-Command" "nvim"
+        pane command="nu" {
+            args "-e" "nvim"
         }
     }
 
@@ -26,8 +26,8 @@ layout {
 
 
     tab name="coding-agent" {
-        pane command="pwsh" {
-            args "-NoLogo" "-NoExit" "-Command" "gemini"
+        pane command="nu" {
+            args "-e" "gemini"
         }
     }
 }

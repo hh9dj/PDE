@@ -1,6 +1,7 @@
 # Prevent Windows from sleeping while this process runs. Stop with Ctrl+C.
 # -Display: also keep the screen on. -Minutes <n>: stop after n minutes.
-# The request ends when the pwsh process ends. Detaching zellij is fine, closing the pane is not.
+# Run it with the nu command keep-awake (Windows PowerShell 5.1: nu cannot call the Win32 API).
+# The request ends when the process ends. Detaching zellij is fine, closing the pane is not.
 param(
     [switch]$Display,
     [int]$Minutes = 0

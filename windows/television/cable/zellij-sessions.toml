@@ -4,19 +4,19 @@ description = "List live zellij sessions (Enter switches inside zellij, attaches
 requirements = ["zellij"]
 
 [source]
-# No session: zellij prints "No active zellij sessions found." on stderr and exits 1. Show an empty list instead.
-command = "zellij list-sessions --short --no-formatting 2>$null; exit 0"
-shell = "powershell"
+# No session: zellij prints "No active zellij sessions found." on stderr and exits 1. complete keeps only stdout: an empty list.
+command = "zellij list-sessions --short --no-formatting | complete | get stdout"
+shell = "nu"
 
 # Run the action, then quit: in "fork" mode tv goes back to its UI after the action.
 [keybindings]
 enter = ["actions:switch", "quit"]
 
-# tv on Windows runs actions with Windows PowerShell, quotes {} and runs "execute" as "fork".
+# tv quotes {} and runs "execute" as "fork" on Windows. The channel runs in nu (shell = "nu").
 [actions.switch]
 description = "Switch to the selected session (attach when outside zellij)"
-command = "if ($env:ZELLIJ) { zellij action switch-session {} } else { zellij attach {} }"
-shell = "powershell"
+command = "if ($env.ZELLIJ? | is-not-empty) { zellij action switch-session {} } else { zellij attach {} }"
+shell = "nu"
 mode = "fork"
 
 [actions.kill]

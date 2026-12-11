@@ -1,5 +1,5 @@
 # television config, shared by Nix (common/television/default.nix reads it with fromTOML)
-# and Windows (windows/television/setup.ps1 copies it).
+# and Windows (windows/television/setup.nu copies it).
 # Nix adds the Linux/macOS-only triggers (alias, env, spiders, docker-images, git-repos).
 tick_rate = 50
 default_channel = "files"
@@ -78,7 +78,7 @@ ctrl-e = "go_to_input_end"
 # Shell integration: Ctrl+f = smart autocomplete, channel chosen from the command before the cursor.
 # A trigger matches when its words appear in order in the line. The first match wins,
 # so a command must not be listed under two channels.
-# Windows: Ctrl+r stays on fzf (windows/fzf/fzf.ps1), see the profile.
+# Windows: Ctrl+r stays on fzf (windows/nushell/config.nu).
 [shell_integration]
 fallback_channel = "files"
 

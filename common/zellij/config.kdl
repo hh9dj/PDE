@@ -1,5 +1,5 @@
 // Minimal Zellij config. Mirrors common/tmux/tmux.conf. Shared by Windows and Nix.
-// Windows: windows/zellij/setup.ps1 copies it (see windows/README.md). It replaces zsh with pwsh. Nix: default.nix.
+// Windows: windows/zellij/setup.nu copies it (see windows/README.md). It replaces zsh with nu. Nix: default.nix.
 // One external plugin: zellij-attention (background, no pane). It adds an icon to the tab name
 // when gemini waits or is done (hooks: windows/gemini/hooks.json). zellij downloads it from the URL and caches it.
 
@@ -18,6 +18,8 @@ simplified_ui true
 scroll_buffer_size 100000
 scrollback_editor "nvim"
 on_force_close "detach"
+// quit without asking (zellij >= 0.46 asks by default)
+on_quit "quit"
 show_startup_tips false
 show_release_notes false
 
