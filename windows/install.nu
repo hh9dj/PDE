@@ -41,7 +41,6 @@ def main [--skip-mise] {
         glazewm
         yasb
         flow-launcher
-        autohotkey
     ]
 
     let installed = scoop.cmd export | from json | get apps | each {|app| $app.Name? | default $app.name? }
