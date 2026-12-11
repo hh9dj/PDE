@@ -68,7 +68,7 @@ Shared with NixOS (source in `common/`): `nvim`, `zellij` (config), `gemini` (in
 ## Config locations
 
 - `~\.config`: yazi, yasb, zellij, starship, git, television, bat, ripgrep, nvim, mise (`conf.d`), zig wrapper.
-- Tool default (no XDG support or company managed): alacritty `%APPDATA%`, worktrunk `%APPDATA%`, glazewm `~\.glzr`, gemini `~\.gemini`, Flow Launcher, nu `%APPDATA%\nushell`.
+- Tool default (no XDG support or company managed): alacritty `%APPDATA%`, worktrunk `%APPDATA%`, glazewm `~\.glzr`, gemini `~\.gemini`, Flow Launcher, nu `~\.config\nushell`.
 
 ## fzf
 
@@ -76,7 +76,7 @@ Shared with NixOS (source in `common/`): `nvim`, `zellij` (config), `gemini` (in
 
 ## zoxide
 
-No config. The init script (`zoxide init nushell --cmd cd`, in `vendor\autoload`) makes `cd` jump to ranked directories.
+No config. The init script (`zoxide init nushell --cmd cd`, in `~\.config\nushell\autoload`) makes `cd` jump to ranked directories.
 
 ## eza
 
@@ -129,18 +129,18 @@ Prompt. Mirrors `common/starship/default.nix`.
 - `setup starship`: copies `starship\starship.toml` to `~\.config\starship.toml`.
 - Palette `catppuccin_latte`. Two lines: directory, git, fill, languages and duration on the right, prompt character below.
 - `command_timeout = 1000`. gcloud module off. Emoji git status symbols.
-- nu: `setup nushell` writes `starship init nu` to `vendor\autoload`.
+- nu: `setup nushell` writes `starship init nu` to `~\.config\nushell\autoload`.
 
 ## nushell
 
 The shell for everything: alacritty, zellij panes, the setup commands, the gemini hooks. Mirrors `common/zsh`.
 
 - Dependencies: `nu` (pinned to a minor version) and `carapace-bin` (completions), both from mise (`mise\config.toml`). Optional (skipped when missing): `starship`, `zoxide`, `tv`, `wt`, `mise`, `fzf`, `eza`, `bat`.
-- `setup nushell`: copies `nushell\config.nu` to `%APPDATA%\nushell` and writes the init scripts (carapace, starship, tv, zoxide, wt, mise) to `%APPDATA%\nushell\vendor\autoload`. nu loads them after `config.nu`, so no `<tool> init` process runs at start. Run it again after a tool upgrade or a change of `$env.PDE_MISE_ACTIVATE`. A tool without nu support has no file and is skipped.
+- `setup nushell`: copies `nushell\config.nu` to `~\.config\nushell` and writes the init scripts (carapace, starship, tv, zoxide, wt, mise) to `~\.config\nushell\autoload`. nu loads them after `config.nu`, so no `<tool> init` process runs at start. Run it again after a tool upgrade or a change of `$env.PDE_MISE_ACTIVATE`. A tool without nu support has no file and is skipped.
 - `config.nu`: env vars (`XDG_CONFIG_HOME`, `EDITOR`/`VISUAL` = nvim, `BAT_THEME`, `BAT_CONFIG_PATH`, `RIPGREP_CONFIG_PATH`, `ZELLIJ_CONFIG_DIR`, `TELEVISION_CONFIG`, `CC` (zig wrapper, see nvim)), Catppuccin Latte colors for hints and syntax, the aliases, the keys and the setup commands.
 - Keys (emacs mode): `Ctrl+y` accept the hint, `Ctrl+o` next word of the hint, `Ctrl+Space` accept and run, `Ctrl+p`/`Ctrl+n` history search by the text before the cursor, `Ctrl+e` edit the line in nvim, `Ctrl+r` fzf history, `Tab` completion menu, `Ctrl+f` tv smart autocomplete (from the tv init script).
 - Aliases: git (`gst`, `gaa`, `gcmsg`, `gd`, ...), eza (`ls`, `ll`, `la`, `lt`, `tree`), `cat` = bat, `grep` = rg, `rgrep`, `e`, `c`, `croot`, `dotconf`, `reload`, `task`, `pbench` (startup time, hyperfine).
-- Proxy (not in git): copy `nushell\local.example.nu` to `%APPDATA%\nushell\autoload\local.nu` and set the values. nu loads that folder after `config.nu`. Programs started by `setup` and `install.nu` inherit the proxy.
+- Proxy (not in git): copy `nushell\local.example.nu` to `~\.config\nushell\autoload\local.nu` and set the values. nu loads that folder after `config.nu`. Programs started by `setup` and `install.nu` inherit the proxy.
 - Set `$env.PDE_DIR` before nu starts if the repo is not in `$HOME\PDE`.
 - nu is not bash: no `&&` (use `;`), `$env.FOO = "x"` instead of `export`, `save` instead of `>`, `(cmd)` instead of `$(cmd)`.
 - Windows PowerShell 5.1 (built in) is used in two places only: the scoop install and `keep-awake`.

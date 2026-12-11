@@ -1,6 +1,6 @@
 # nushell config. Replaces the old PowerShell profile (env vars, aliases, line editing, setup commands).
-# Init scripts (starship, zoxide, carapace, tv, wt, mise) are in vendor\autoload, written by "setup nushell".
-# Private settings (proxy): %APPDATA%\nushell\autoload\local.nu, template: windows/nushell/local.example.nu.
+# Init scripts (starship, zoxide, carapace, tv, wt, mise) are in autoload, written by "setup nushell".
+# Private settings (proxy): ~/.config/nushell/autoload/local.nu, template: windows/nushell/local.example.nu.
 $env.config.show_banner = false
 $env.config.buffer_editor = "nvim"
 $env.config.history.max_size = 5000

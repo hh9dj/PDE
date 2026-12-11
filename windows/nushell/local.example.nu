@@ -1,5 +1,5 @@
 # Private settings for this machine. NOT committed.
-# Copy to %APPDATA%\nushell\autoload\local.nu (nu loads every file of that folder after config.nu), then edit:
+# Copy to ~/.config/nushell/autoload/local.nu (nu loads every file of that folder after config.nu), then edit:
 #   mkdir ($nu.default-config-dir | path join autoload)
 #   cp ~/PDE/windows/nushell/local.example.nu ($nu.default-config-dir | path join autoload local.nu)
 # Do not put it in the repo: it holds the proxy address and may hold credentials.

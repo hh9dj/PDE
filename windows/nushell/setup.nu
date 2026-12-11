@@ -1,5 +1,5 @@
 # Install the nushell config and the init scripts of the shell integrations (old config backed up).
-# config.nu goes to %APPDATA%\nushell. Each init script goes to vendor\autoload, which nu loads after config.nu
+# config.nu goes to ~/.config/nushell. Each init script goes to ~/.config/nushell/autoload, which nu loads after config.nu
 # (no "<tool> init" process at start). Run it again after a tool upgrade. A missing tool has no file and is skipped.
 use ../scripts/lib.nu *
 
@@ -14,7 +14,7 @@ def capture [exe: string, args: list<string>] {
 
 def main [--dry-run] {
     $env.PDE_DRY_RUN = $dry_run
-    let dir = $env.APPDATA | path join nushell
+    let dir = $nu.home-dir | path join .config nushell
     install-pde-config ($here | path join config.nu) ($dir | path join config.nu)
 
     # name -> closure that returns the init script. mise is opt-in ($env.PDE_MISE_ACTIVATE), like before.
@@ -31,7 +31,7 @@ def main [--dry-run] {
         }
     }
 
-    let autoload = $dir | path join vendor autoload
+    let autoload = $dir | path join autoload
     if not $dry_run { mkdir $autoload }
     for name in ($generators | columns) {
         let file = $autoload | path join $"($name).nu"
