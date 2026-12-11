@@ -11,9 +11,10 @@ shell = "nu"
 [keybindings]
 enter = ["actions:switch", "quit"]
 
-# Line: "state | session | pane | dir". Outside zellij, attach to the session (no pane focus).
+# Line: "state | session | pane | dir". Same session: focus the pane (switch-session to the current session does nothing).
+# Other session: switch to it and focus the pane. Outside zellij: attach to the session (no pane focus).
 [actions.switch]
 description = "Go to the agent's session and pane"
-command = "let p = ({} | split row ' | '); if ($env.ZELLIJ? | is-not-empty) { zellij action switch-session ($p | get 1) --pane-id $'terminal_($p | get 2)' } else { zellij attach ($p | get 1) }"
+command = "let p = ({} | split row ' | '); let session = $p | get 1; let pane = $'terminal_($p | get 2)'; if ($env.ZELLIJ? | is-empty) { zellij attach $session } else if ($env.ZELLIJ_SESSION_NAME? == $session) { zellij action focus-pane-id $pane } else { zellij action switch-session $session --pane-id $pane }"
 shell = "nu"
 mode = "fork"

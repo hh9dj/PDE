@@ -226,8 +226,14 @@ keybinds clear-defaults=true {
             }
             SwitchToMode "locked"
         }
-        // inbox (ToggleSessionCard): needs-input, failed, done and working panes
-        bind "a" { ToggleSessionCard; SwitchToMode "locked"; }
+        // agents: tv channel agents (Enter goes to the agent's pane). Same in-place Run as the session picker.
+        bind "a" {
+            Run "tv" "agents" {
+                in_place true
+                close_on_exit true
+            }
+            SwitchToMode "locked"
+        }
         bind "d" { Detach; }
         bind "Ctrl q" { Quit; }
 

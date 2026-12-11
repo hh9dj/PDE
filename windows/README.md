@@ -170,6 +170,7 @@ tmux replacement with the same prefix and keys as `common/tmux/tmux.conf`.
   - Panes: `Ctrl h/j/k/l` focus, `|` / `_` split, `x` close, `z` fullscreen, `p` floating panes, `f` float or embed.
   - Tabs: `c` new, `h` / `l` previous / next, `1..9` go to, `,` rename, `q` close.
   - Sessions: `s` session picker (`tv zellij-sessions`, in place of the focused pane, `Enter` switches, `Esc` quits), `d` detach, `Ctrl q` quit.
+  - Agents: `a` agent list (`tv agents`, in place of the focused pane, `Enter` goes to the agent's pane, `Esc` quits).
   - `Ctrl e` scrollback in nvim, `/` search, `r` resize, `m` move, `Ctrl a` literal `Ctrl a`.
 - `Alt s`: scroll mode (vi keys, `q` leaves). `V` opens the scrollback in nvim (no keyboard line selection in zellij).
 - Sessions from the shell:
