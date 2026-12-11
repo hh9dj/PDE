@@ -1,5 +1,5 @@
 # Script of the agents channel (agents.toml). Usage: nu -n agents.nu list | switch <session|pane>
-# list: one line per agent, "state|session|tab|pane|dir". tv shows part of it (display) and passes "session|pane" to switch (output).
+# list: one line per agent, "state|session|tab|pane|dir". tv shows it through display, and passes the raw line to switch.
 # State files (written by zellij\attention.nu) of panes that no longer exist are deleted by list.
 
 # Live terminal panes of each session, with their tab name. A session that fails to list has no live panes.
@@ -40,11 +40,11 @@ def "main list" [] {
     | to text
 }
 
-# target: "session|pane" from the output template of agents.toml.
+# target: the raw line of list ("state|session|tab|pane|dir"). tv passes the raw line, not the output template.
 def "main switch" [target: string] {
     let p = $target | split row '|'
-    let session = $p | get 0
-    let pane = $"terminal_($p | get 1)"
+    let session = $p | get 1
+    let pane = $"terminal_($p | get 3)"
     if ($env.ZELLIJ? | is-empty) {
         zellij attach $session
     } else if ($env.ZELLIJ_SESSION_NAME? == $session) {
