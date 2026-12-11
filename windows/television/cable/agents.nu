@@ -1,32 +1,56 @@
-# Source of the agents channel (agents.toml): one line per agent of every live zellij session, "state | session | pane | dir".
-# State files (written by zellij\attention.nu) of panes that no longer exist are deleted here.
-def main [] {
-    let dir = $nu.home-dir | path join .local state zellij agents
-    if not ($dir | path exists) { return }
-    # live terminal panes of each session. A session that fails to list has no live panes.
-    let live = zellij list-sessions --short --no-formatting | complete | get stdout | lines
+# Script of the agents channel (agents.toml). Usage: nu -n agents.nu list | switch <session|pane>
+# list: one line per agent, "state|session|tab|pane|dir". tv shows part of it (display) and passes "session|pane" to switch (output).
+# State files (written by zellij\attention.nu) of panes that no longer exist are deleted by list.
+
+# Live terminal panes of each session, with their tab name. A session that fails to list has no live panes.
+def live-panes [] {
+    zellij list-sessions --short --no-formatting | complete | get stdout | lines
     | each {|session|
         let out = zellij -s $session action list-panes -j | complete
         if $out.exit_code != 0 { [] } else {
             $out.stdout | from json | where is_plugin == false and exited == false
-            | each {|p| {session: $session, pane: ($p.id | into string)} }
+            | each {|p| {session: $session, pane: ($p.id | into string), tab: $p.tab_name} }
         }
     }
     | flatten
+}
+
+def main [] { help main }
+
+def "main list" [] {
+    let dir = $nu.home-dir | path join .local state zellij agents
+    if not ($dir | path exists) { return }
+    let live = live-panes
     let order = {waiting: 0, working: 1, completed: 2}
     ls $dir | where type == file | get name
     | each {|file|
         let agent = open $file
-        if ($live | any {|p| $p.session == $agent.session and $p.pane == $agent.pane }) {
-            $agent
-        } else {
+        let pane = $live | where session == $agent.session and pane == $agent.pane
+        if ($pane | is-empty) {
             rm --force $file
             null
+        } else {
+            {state: $agent.state, session: $agent.session, tab: ($pane | first | get tab), pane: $agent.pane, dir: $agent.dir}
         }
     }
     | compact
-    | each {|a| {rank: ($order | get -o $a.state | default 9), line: $"($a.state) | ($a.session) | ($a.pane) | ($a.dir)"} }
+    | each {|a| {rank: ($order | get -o $a.state | default 9), line: $"($a.state)|($a.session)|($a.tab)|($a.pane)|($a.dir)"} }
     | sort-by rank
     | get line
     | to text
+}
+
+# target: "session|pane" from the output template of agents.toml.
+def "main switch" [target: string] {
+    let p = $target | split row '|'
+    let session = $p | get 0
+    let pane = $"terminal_($p | get 1)"
+    if ($env.ZELLIJ? | is-empty) {
+        zellij attach $session
+    } else if ($env.ZELLIJ_SESSION_NAME? == $session) {
+        # switch-session to the current session does nothing, so focus the pane directly
+        zellij action focus-pane-id $pane
+    } else {
+        zellij action switch-session $session --pane-id $pane
+    }
 }

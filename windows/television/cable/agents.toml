@@ -4,17 +4,19 @@ description = "Running agents and their state (all zellij sessions)"
 requirements = ["zellij"]
 
 # nu -n runs agents.nu from the installed cable folder (TELEVISION_CONFIG, set in config.nu).
+# The source line is "state|session|tab|pane|dir". display shows "state-session-tab"; output (what the action gets) is "session|pane".
+# Templates use "|" as the split character. The action has one placeholder, {}: nu code stays in agents.nu.
 [source]
-command = "nu -n ($env.TELEVISION_CONFIG | path join cable agents.nu)"
+command = "nu -n ($env.TELEVISION_CONFIG | path join cable agents.nu) list"
 shell = "nu"
+display = "{split:|:0}-{split:|:1}-{split:|:2}"
+output = "{split:|:1}|{split:|:3}"
 
 [keybindings]
 enter = ["actions:switch", "quit"]
 
-# Line: "state | session | pane | dir". Same session: focus the pane (switch-session to the current session does nothing).
-# Other session: switch to it and focus the pane. Outside zellij: attach to the session (no pane focus).
 [actions.switch]
 description = "Go to the agent's session and pane"
-command = "let p = ({} | split row ' | '); let session = $p | get 1; let pane = $'terminal_($p | get 2)'; if ($env.ZELLIJ? | is-empty) { zellij attach $session } else if ($env.ZELLIJ_SESSION_NAME? == $session) { zellij action focus-pane-id $pane } else { zellij action switch-session $session --pane-id $pane }"
+command = "nu -n ($env.TELEVISION_CONFIG | path join cable agents.nu) switch {}"
 shell = "nu"
 mode = "fork"
