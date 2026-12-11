@@ -42,9 +42,11 @@ $env.config.keybindings ++= [
     {name: history_prev, modifier: control, keycode: char_p, mode: [emacs vi_insert], event: {send: up}}
     {name: history_next, modifier: control, keycode: char_n, mode: [emacs vi_insert], event: {send: down}}
     {name: edit_in_editor, modifier: control, keycode: char_e, mode: [emacs vi_insert], event: {send: openeditor}}
+    # Ctrl+f: tv smart autocomplete, the key of common/television/config.toml. tv_smart_autocomplete comes from tv.nu (autoload, loaded after this file).
+    {name: tv_autocomplete_f, modifier: control, keycode: char_f, mode: [emacs vi_insert vi_normal], event: {send: executehostcommand, cmd: "tv_smart_autocomplete"}}
 ]
-# tv keys: "tv init nu" (autoload, loaded after this file) binds Ctrl+t (smart autocomplete) and Ctrl+r (history).
-# Do not bind them here: a later binding wins, so the one here would be dead. Ctrl+f is left to nushell.
+# "tv init nu" (autoload, loaded after this file) also binds Ctrl+t (smart autocomplete) and Ctrl+r (history).
+# Do not bind Ctrl+r here: a later binding wins, so one here would be dead.
 
 # ALIASES
 alias gsw = git switch
