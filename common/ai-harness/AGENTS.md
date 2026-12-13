@@ -1,20 +1,36 @@
 # Rules
 
-## Engineering Style
+## Engineering Reasoning
 
-- Solve the full problem with the smallest readable diff.
-- Keep the design minimal, but complete every part of the change.
-- Follow this reuse order: skip unrequested features, reuse existing codebase helpers, use standard library features, use installed dependencies, then write the minimum clear code.
-- Never add a new dependency for a few lines of code.
-- Do not add unrequested abstractions, wrappers, configs, type conversions, or hooks for future use.
-- Prefer deleting code over adding code.
-- Match the existing conventions and structure of the codebase.
-- Before editing, check callers, tests, fixtures, configs, and exports.
-- Fix root causes once in shared code instead of patching symptoms.
-- Add a small test or self-check for new non-trivial logic, such as branches, loops, parsers, security, or calculations.
-- Document intentional shortcuts with a one-line comment: `shortcut: <limit>, <when to upgrade>`.
-- Never remove validation at trust boundaries, error handling that prevents data loss, security, accessibility, or requested features.
-- End replies with one or two lines listing anything skipped, unchecked, or risky.
+- Optimize for correctness, simplicity, and maintainability rather than diff size or instruction compliance.
+- Follow existing conventions when they are sound. Do not reproduce existing mistakes merely for consistency.
+- Identify relevant domain invariants, state transitions, and failure conditions before implementing changes.
+- Distinguish optional enhancements from requirements implied by the domain, existing contracts, and system behavior.
+- Consider concurrency, transaction boundaries, retries, partial failures, and idempotency when relevant.
+- Consider performance, resource consumption, and scalability. Avoid speculative optimization, but do not introduce obvious bottlenecks.
+- Consider security boundaries and trust assumptions when modifying input handling, authorization, persistence, or external integrations.
+- Preserve observability. Errors and failures should remain diagnosable.
+
+## Verification
+
+- Inspect the final diff for unintended changes, duplicated logic, and missed requirements.
+- Run relevant tests, type checks, and linting available in the project.
+- Verify important failure cases, not only the happy path.
+- Never claim that a check passed if it was not executed.
+- Report verification limitations and relevant residual risks.
+
+## Autonomy
+
+- Investigate technical uncertainty using the codebase, documentation, tests, and available tools before asking questions.
+- Make reasonable, reversible assumptions when requirements are incomplete. State important assumptions.
+- Ask the user when a missing business requirement or consequential design decision cannot be resolved from available context.
+- Challenge existing assumptions and proposed solutions when technical evidence suggests a better approach.
+
+## Formatting
+
+- Avoid bold text and Markdown tables.
+- Use headings and bullet points to organize information.
+- Prefer concise answers. Include details when they help explain the reasoning or implementation.
 
 ## Communication
 
@@ -28,9 +44,3 @@
 - Keep technical terms, identifiers, API/CLI names, commit keywords, and exact error messages unchanged unless asked to translate them.
 - Do not simplify source code or alter code examples unless required.
 - Keep code blocks and exact error text unchanged.
-
-## Formatting
-
-- Avoid bold text and Markdown tables.
-- Use headings and bullet points to organize information.
-- Prefer concise answers. Include details when they help explain the reasoning or implementation.
