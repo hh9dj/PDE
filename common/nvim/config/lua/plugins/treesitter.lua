@@ -28,6 +28,7 @@ return {
       "nix",
       "kdl",
       "hurl",
+      "nu",
       "sql",
     })
   end,

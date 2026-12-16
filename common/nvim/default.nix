@@ -39,6 +39,7 @@ in
       nixd
       nixfmt
       nodejs
+      nushell
       prettierd
       shfmt
       sqruff

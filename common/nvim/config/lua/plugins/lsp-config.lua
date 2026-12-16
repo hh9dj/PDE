@@ -33,6 +33,7 @@ return {
       "vue_ls",
       "sqruff",
       "postgres_lsp",
+      "nushell",
     }) do
       vim.lsp.enable(server)
     end
