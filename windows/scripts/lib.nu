@@ -62,6 +62,14 @@ export def install-pde-config [source: string, target: string, --replace] {
     if $backup != null { remove-old-backups $target }
 }
 
+# Remove an old file installed by an earlier PDE version. Honours --dry-run.
+export def remove-pde-config [target: string] {
+    if not ($target | path exists) { return }
+    if (dry-run?) { print $"would remove ($target)"; return }
+    rm --force $target
+    print $"removed     ($target)"
+}
+
 # User environment variables live in HKCU\Environment. nu has no command for them, reg.exe does.
 # reg does not tell running programs about a change: programs started from Explorer (launcher, GlazeWM)
 # see it after a sign-out. Terminals started from a program that already runs keep the old value too.

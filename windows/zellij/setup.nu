@@ -12,5 +12,6 @@ def main [--dry-run] {
     | save --force --raw $source
     install-pde-config $source ($dir | path join config.kdl)
     install-pde-config ($here | path join layouts) ($dir | path join layouts)
-    install-pde-config ($here | path join attention.nu) ($dir | path join attention.nu)
+    # Old PDE file of the removed tab notification hooks.
+    remove-pde-config ($dir | path join attention.nu)
 }

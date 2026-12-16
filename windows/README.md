@@ -133,7 +133,7 @@ Prompt. Mirrors `common/starship/default.nix`.
 
 ## nushell
 
-The shell for everything: alacritty, zellij panes, the setup commands, the gemini hooks. Mirrors `common/zsh`.
+The shell for everything: alacritty, zellij panes, the setup commands. Mirrors `common/zsh`.
 
 - Dependencies: `nu` (pinned to a minor version) and `carapace-bin` (completions), both from mise (`mise\config.toml`). Optional (skipped when missing): `starship`, `zoxide`, `tv`, `wt`, `mise`, `fzf`, `eza`, `bat`.
 - `setup nushell`: copies `nushell\config.nu` to `~\.config\nushell` and writes the init scripts (carapace, starship, tv, zoxide, wt, mise) to `~\.config\nushell\autoload`. nu loads them after `config.nu`, so no `<tool> init` process runs at start. Run it again after a tool upgrade or a change of `$env.PDE_MISE_ACTIVATE`. A tool without nu support has no file and is skipped.
@@ -159,18 +159,10 @@ tmux replacement with the same prefix and keys as `common/tmux/tmux.conf`.
 
 - Dependencies: `zellij`, `nu`, `nvim` (scrollback editor), `tv` (`Ctrl a`, `s` and `tv zellij-sessions`).
 - `setup zellij`: copies `common\zellij\config.kdl` (shared with NixOS, `default_shell` becomes `nu`) and `zellij\layouts\` to `~\.config\zellij` (`config.nu` sets `ZELLIJ_CONFIG_DIR`). Check: `zellij setup --check`.
-- Tab notifications: plugin [zellij-attention](https://github.com/KiryuuLight/zellij-attention) v0.3.1 (background, no pane, `load_plugins` in `config.kdl`).
-  - zellij downloads it from the pinned release URL in `config.kdl` on the first start and caches it. Behind the proxy, zellij needs `HTTPS_PROXY` in its environment (set it as a user variable if zellij starts outside nu). Errors are in the zellij log.
-  - `setup zellij` copies `zellij\attention.nu` to `~\.config\zellij`. The gemini hooks call it (see gemini). The tab name gets `⏳` (gemini waits for a tool approval) or `✅` (gemini is done). Focusing the pane clears it. No icon for the pane that has focus.
-  - First start: accept the plugin permission prompt.
-  - Agent state files: `attention.nu working|waiting|completed|remove` also writes `~\.local\state\zellij\agents\<session>__<pane>.json`. `remove` (gemini `SessionEnd`) deletes it. The `agents` channel drops files of closed panes.
-  - Manual test: `zellij pipe --name "zellij-attention::waiting::<pane id>"` from another pane.
-  - New plugin version: change the URL in `config.kdl`.
 - Prefix `Ctrl a`, then one key. Zellij goes back to `locked` (normal typing) after the action.
   - Panes: `Ctrl h/j/k/l` focus, `|` / `_` split, `x` close, `z` fullscreen, `p` floating panes, `f` float or embed.
   - Tabs: `c` new, `h` / `l` previous / next, `1..9` go to, `,` rename, `q` close.
   - Sessions: `s` session picker (`tv zellij-sessions`, in place of the focused pane, `Enter` switches, `Esc` quits), `d` detach, `Ctrl q` quit.
-  - Agents: `a` agent list (`tv agents`, in place of the focused pane, `Enter` goes to the agent's pane, `Esc` quits).
   - `Ctrl e` scrollback in nvim, `/` search, `r` resize, `m` move, `Ctrl a` literal `Ctrl a`.
 - `Alt s`: scroll mode (vi keys, `q` leaves). `V` opens the scrollback in nvim (no keyboard line selection in zellij).
 - Sessions from the shell:
@@ -190,7 +182,7 @@ tmux replacement with the same prefix and keys as `common/tmux/tmux.conf`.
 - Dependencies: `tv` (scoop: `television`), `fd`, `bat`, `eza`, `zellij`, `git`.
 - `setup television`: copies `common\television\config.toml`, the common git channels, `nu-history` and `television\cable\` to `~\.config\television` (`config.nu` sets `TELEVISION_CONFIG`). The `zellij-sessions` channel runs in nu (`shell = "nu"`); the common channels run in tv's default Windows shell. Check: `tv list-channels`.
 - `config.toml` is shared with Nix (`common/television/default.nix` reads it and adds the Linux-only triggers): `ctrl-n`/`ctrl-j` next, `ctrl-p`/`ctrl-k` previous, `esc` quits, default channel `files`.
-- Channels: `files` (fd + bat), `dirs` (fd + eza), `zellij-sessions` (live sessions, `Enter` switches or attaches, `ctrl-x` then `kill`), `agents` (gemini agents shown as `[STATUS]-[session]-[tab]`, uppercase; 4 sources: All agents, Waiting, Done, Working; `Enter` goes to the pane, needs `setup zellij`; logic in `agents.nu`, the TOML only has templates), and from `common/television/cable`: `git-branch`, `git-refs`, `git-log`, `git-diff`, `git-reflog`.
+- Channels: `files` (fd + bat), `dirs` (fd + eza), `zellij-sessions` (live sessions, `Enter` switches or attaches, `ctrl-x` then `kill`), and from `common/television/cable`: `git-branch`, `git-refs`, `git-log`, `git-diff`, `git-reflog`.
 - nu: `Ctrl+f` or `Ctrl+t` smart autocomplete (`Ctrl+f` is in `config.nu`, `Ctrl+t` in `tv init nu`, written by `setup nushell`; channel from the command: `cd` gives dirs, `nvim` gives files, `git push`/`git switch`/`wt switch`/`wt remove`/`wt merge` give branches, `git checkout`/`git merge`/`git rebase`/`git reset`/`git cherry-pick`/`git revert`/`git diff` give branches then commits). `Enter` inserts the branch name or the commit hash, `Ctrl+s` switches local/all. In `git-branch`, `Ctrl+x` opens the actions (checkout, merge...). `Ctrl+r` is tv history in nu.
 
 ## mise
@@ -261,7 +253,7 @@ One tab per sub-task:
 - `wt switch -c feat/login-api --base feat/login`: creates `..\<repo>.feat-login-api`, copies `.env`, installs the dependencies in the background, changes directory.
   - `-x gemini` at the end starts gemini in the worktree.
 - Splits `Ctrl a |` / `Ctrl a _`: `gemini` in one pane, `nvim` in the other. If a new pane does not start in the worktree: `wt switch feat/login-api`.
-- Same for the other sub-tasks. zellij-attention marks the tab of an agent that waits or finishes.
+- Same for the other sub-tasks.
 - `wt list`: all worktrees and their state. `wt switch` alone: picker.
 
 Merge a finished sub-task (from its worktree, after review and tests):
@@ -292,10 +284,10 @@ gh pr create --fill               # or the link printed by git push
 ## gemini
 
 - Dependencies: `gemini` (company install, checked with 0.67.0), `nu`, `nvim`.
-- `setup gemini` (runs `gemini\setup.nu`, `--dry-run` works). The gemini config files live in `gemini\`: `settings.json`, `keybindings.json`, `hooks.json`. It merges into `~\.gemini` and never replaces company config:
+- `setup gemini` (runs `gemini\setup.nu`, `--dry-run` works). The gemini config files live in `gemini\`: `settings.json`, `keybindings.json`. It merges into `~\.gemini` and never replaces company config:
   - `settings.json`: only `ui.theme` and `general.preferredEditor` (values from `gemini\settings.json`). The theme is the built-in `ANSI Light`: gemini paints no hex colors and uses the terminal palette, so it matches Catppuccin Latte. The custom theme of older versions (`ui.customThemes.CatppuccinLatte`) is removed, company themes stay. It also adds `mcpServers.nushell` (`nu --mcp -n`, built into nu). `-n` skips `config.nu`, so the agent gets plain nu without your aliases (`ls` = eza, `cat` = bat). The server has no sandbox and runs with your permissions: do not set `trust` for it. Other MCP servers stay.
   - `keybindings.json`: adds the missing entries of `gemini\keybindings.json`.
-  - `hooks`: merges `gemini\hooks.json`. `BeforeAgent` (`working`), `AfterAgent`, `Notification` (`ToolPermission`) and `SessionEnd` (`remove`) run `nu -n ~\.config\zellij\attention.nu` for the zellij tab notifications. Needs `setup zellij`. PDE hook groups (command with `zellij\attention.nu`, or the old `attention.ps1`) are replaced, company hook groups stay.
+  - `hooks`: old PDE hook groups (command with `zellij\attention.nu`, or the old `attention.ps1`) are removed; company hook groups stay.
   - `GEMINI.md` (from `AGENTS.md`) and `skills/`: copied from `common/ai-harness` (shared with NixOS). Each skill folder is installed on its own so company or other skills in `~\.gemini\skills` stay.
 - Run it again after a company update resets the files.
 - Keys:

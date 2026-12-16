@@ -3,7 +3,7 @@
 #   general.preferredEditor (values from settings.json). All other keys stay.
 #   The custom theme of older PDE versions (ui.customThemes.CatppuccinLatte) is removed; company themes stay.
 #   Also adds the mcpServers of settings.json (nushell MCP server, needs nu in PATH). Other servers stay.
-#   Also merges the hook groups of hooks.json (zellij tab notifications, needs "setup zellij"). Company hooks stay.
+#   Old PDE hook groups (zellij\attention.nu, old attention.ps1) are removed. Company hooks stay.
 # - keybindings.json: adds the entries of keybindings.json that are missing.
 # - GEMINI.md (from AGENTS.md) and skills/: copied from common/ai-harness (one folder per skill; other skills stay).
 # A backup (*.bak-<timestamp>) is written before any change. Run again after a company update resets files.
@@ -33,7 +33,7 @@ def main [--gemini-dir: string, --dry-run] {
     let gemini_dir = $gemini_dir | default ($nu.home-dir | path join .gemini)
     let shared = $here | path join .. .. common ai-harness    # AGENTS.md and skills shared with NixOS
 
-    # settings.json: theme and editor only (values from settings.json), hooks, mcpServers
+    # settings.json: theme and editor only (values from settings.json), hooks cleanup, mcpServers
     let want = open ($here | path join settings.json)
     let settings_path = $gemini_dir | path join settings.json
     let settings = read-json $settings_path {}
@@ -47,21 +47,21 @@ def main [--gemini-dir: string, --dry-run] {
     let ui = $ui | upsert theme $want.ui.theme
     let general = $settings | get -o general | default {} | upsert preferredEditor $want.general.preferredEditor
 
-    # hooks: zellij tab notifications (windows/gemini/hooks.json). Company hook groups stay.
-    # Groups that call zellij\attention.nu (or the old attention.ps1) are PDE groups: they are removed, then the groups of hooks.json are added.
-    let pde_hooks = open ($here | path join hooks.json)
+    # Remove old PDE hook groups (zellij tab notifications: attention.nu or the old attention.ps1). Company hooks stay.
     let is_pde = {|group| $group.hooks? | default [] | any {|hook| ($hook.command? | default "") =~ 'zellij[\\/]attention\.(nu|ps1)' } }
-    mut hooks = $settings | get -o hooks | default {}
-    for hook_event in ($pde_hooks | columns) {
-        let kept = $hooks | get -o $hook_event | default [] | where {|group| not (do $is_pde $group) }
-        $hooks = $hooks | upsert $hook_event ($kept | append ($pde_hooks | get $hook_event))
+    let old_hooks = $settings | get -o hooks | default {}
+    mut hooks = {}
+    for hook_event in ($old_hooks | columns) {
+        let kept = $old_hooks | get $hook_event | where {|group| not (do $is_pde $group)}
+        if ($kept | is-not-empty) { $hooks = $hooks | upsert $hook_event $kept }
     }
 
     # mcpServers: add or replace the servers of settings.json by name. Company servers stay.
     let mcp = $settings | get -o mcpServers | default {} | merge $want.mcpServers
 
-    let new = $settings | upsert ui $ui | upsert general $general | upsert hooks $hooks | upsert mcpServers $mcp
-    save-json $settings_path $new $settings "settings.json (theme, preferredEditor, hooks, mcpServers)" $dry_run
+    let new = $settings | upsert ui $ui | upsert general $general | upsert mcpServers $mcp
+    let new = if ($old_hooks | is-empty) { $new } else if ($hooks | is-empty) { $new | reject hooks } else { $new | upsert hooks $hooks }
+    save-json $settings_path $new $settings "settings.json (theme, preferredEditor, mcpServers, hooks cleanup)" $dry_run
 
     # keybindings.json: add missing entries
     let kb_path = $gemini_dir | path join keybindings.json

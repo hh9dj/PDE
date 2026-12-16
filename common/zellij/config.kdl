@@ -1,7 +1,5 @@
 // Minimal Zellij config. Mirrors common/tmux/tmux.conf. Shared by Windows and Nix.
 // Windows: windows/zellij/setup.nu copies it (see windows/README.md). It replaces zsh with nu. Nix: default.nix.
-// One external plugin: zellij-attention (background, no pane). It adds an icon to the tab name
-// when gemini waits or is done (hooks: windows/gemini/hooks.json). zellij downloads it from the URL and caches it.
 
 // SETTINGS
 default_shell "zsh"
@@ -26,21 +24,6 @@ show_release_notes false
 ui {
     pane_frames {
         hide_session_name false
-    }
-}
-
-// Inbox: panes that need input, failed, done or working. Needs a zellij release with the inbox (not 0.45.1).
-attention {
-    enabled true
-}
-
-// PLUGINS
-// Tab icons: waiting = needs input, completed = task done. Focusing the pane clears it.
-// Pinned version in the URL. Behind a proxy zellij needs HTTPS_PROXY in its environment.
-load_plugins {
-    "https://github.com/KiryuuLight/zellij-attention/releases/download/v0.3.1/zellij-attention.wasm" {
-        waiting_icon "⏳"
-        completed_icon "✅"
     }
 }
 
@@ -221,14 +204,6 @@ keybinds clear-defaults=true {
         // so hidden floating panes appear too.
         bind "s" {
             Run "tv" "zellij-sessions" {
-                in_place true
-                close_on_exit true
-            }
-            SwitchToMode "locked"
-        }
-        // agents: tv channel agents (Enter goes to the agent's pane). Same in-place Run as the session picker.
-        bind "a" {
-            Run "tv" "agents" {
                 in_place true
                 close_on_exit true
             }

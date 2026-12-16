@@ -14,5 +14,7 @@ def main [--dry-run] {
     }
     # Windows channels last: dirs and files replace nothing from common (not installed above).
     install-pde-config ($here | path join cable) ($dir | path join cable)
+    # Old PDE files of the removed agents channel.
+    for file in [agents.toml agents.nu] { remove-pde-config ($dir | path join cable $file) }
     # The tv init script (the shell_integration keybindings of config.toml) is written by "setup nushell". Run it again.
 }
