@@ -29,5 +29,5 @@ def write-agent-state [state: string, pane: string] {
     let file = $dir | path join $"($session)__($pane).json"
     if $state == "remove" { rm --force $file; return }
     mkdir $dir
-    {session: $session, pane: $pane, state: $state, updated: (date now | into string), dir: $env.PWD} | to json | save --force $file
+    {session: $session, pane: $pane, state: $state, updated: (date now | into string)} | to json | save --force $file
 }
