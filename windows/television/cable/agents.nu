@@ -1,5 +1,5 @@
 # Script of the agents channel (agents.toml). Usage: nu -n agents.nu list | switch <session|pane>
-# list: one line per agent, "state|session|tab|pane|dir". tv shows it through display, and passes the raw line to switch.
+# list [filter]: one line per agent, "STATE|session|tab|pane|dir" (STATE uppercased). Optional filter: waiting|working|completed. tv shows it through display, and passes the raw line to switch.
 # State files (written by zellij\attention.nu) of panes that no longer exist are deleted by list.
 
 # Live terminal panes of each session, with their tab name. A session that fails to list has no live panes.
@@ -17,7 +17,7 @@ def live-panes [] {
 
 def main [] { help main }
 
-def "main list" [] {
+def "main list" [filter: string = ""] {
     let dir = $nu.home-dir | path join .local state zellij agents
     if not ($dir | path exists) { return }
     let live = live-panes
@@ -34,7 +34,8 @@ def "main list" [] {
         }
     }
     | compact
-    | each {|a| {rank: ($order | get -o $a.state | default 9), line: $"($a.state)|($a.session)|($a.tab)|($a.pane)|($a.dir)"} }
+    | where {|a| ($filter | is-empty) or ($a.state == $filter)}
+    | each {|a| {rank: ($order | get -o $a.state | default 9), line: $"($a.state | upcase)|($a.session)|($a.tab)|($a.pane)|($a.dir)"}}
     | sort-by rank
     | get line
     | to text

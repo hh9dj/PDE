@@ -4,12 +4,17 @@ description = "Running agents and their state (all zellij sessions)"
 requirements = ["zellij"]
 
 # nu -n runs agents.nu from the installed cable folder (TELEVISION_CONFIG, set in config.nu).
-# The source line is "state|session|tab|pane|dir". display shows "state-session-tab"; output (what the action gets) is "session|pane".
+# The source line is "STATE|session|tab|pane|dir" (STATE uppercased). display shows "[STATE]-session-tab"; output (what the action gets) is "session|pane".
 # Templates use "|" as the split character. The action has one placeholder, {}: nu code stays in agents.nu.
 [source]
-command = "nu -n ($env.TELEVISION_CONFIG | path join cable agents.nu) list"
+command = [
+  { name = "All agents", run = "list" },
+  { name = "Waiting",   run = "list waiting" },
+  { name = "Done",      run = "list completed" },
+  { name = "Working",   run = "list working" },
+]
 shell = "nu"
-display = "{split:|:0}-{split:|:1}-{split:|:2}"
+display = "[{split:|:0}]-{split:|:1}-{split:|:2}"
 output = "{split:|:1}|{split:|:3}"
 
 [keybindings]
