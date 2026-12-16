@@ -1,5 +1,5 @@
-# Script of the agents channel (agents.toml). Usage: nu -n agents.nu list | switch <STATE|session|tab|pane>
-# list [filter]: one line per agent, "STATE|session|tab|pane" (STATE uppercase). Optional filter: waiting|working|completed. tv shows it through display and passes the raw line to switch.
+# Script of the agents channel (agents.toml). Usage: nu -n agents.nu list | switch <session> <pane>
+# list [filter]: one line per agent, "STATE|session|tab|pane" (STATE uppercase). Optional filter: waiting|working|completed. tv shows it through display and extracts session and pane for switch with split templates.
 # State files (written by zellij\attention.nu) of panes that no longer exist are deleted by list.
 
 # Live terminal panes of each session, with their tab name. A session that fails to list has no live panes.
@@ -51,14 +51,10 @@ def "main list" [filter: string = ""] {
     | to text
 }
 
-# target: the raw line of list ("STATE|session|tab|pane"). tv passes the raw line as one argument.
-# The tab name can contain "|", so the pane is the last field.
-def "main switch" [target: string] {
-    let p = $target | split row '|'
-    if ($p | length) < 4 { return }
-    let session = $p | get 1
-    let pane_id = $p | last
-    if ($session | is-empty) or ($pane_id | is-empty) { return }
+# tv extracts session (field 1) and pane (last field) from the list line, so the tab name can contain "|".
+def "main switch" [session: string, pane_id: string] {
+    # Ignore tv's no-output message and any malformed target (pane id is a number).
+    if ($session | is-empty) or not ($pane_id =~ '^\d+$') { return }
     let pane = $"terminal_($pane_id)"
     if ($env.ZELLIJ? | is-empty) {
         zellij attach $session

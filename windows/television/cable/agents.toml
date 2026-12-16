@@ -4,8 +4,8 @@ description = "Running agents and their state (all zellij sessions)"
 requirements = ["zellij"]
 
 # nu -n runs agents.nu from the installed cable folder (TELEVISION_CONFIG, set in config.nu).
-# The source line is "STATE|session|tab|pane" (STATE uppercase). display shows "[STATE]-session-tab". The action gets the raw line.
-# Templates use "|" as the split character. The action has one placeholder, {}: nu code stays in agents.nu.
+# The source line is "STATE|session|tab|pane" (STATE uppercase). display shows "[STATE]-session-tab".
+# Templates use "|" as the split character. Actions get field templates raw, so quotes are written by hand.
 [source]
 command = [
   { name = "All agents", run = "nu -n ($env.TELEVISION_CONFIG | path join cable agents.nu) list" },
@@ -21,6 +21,6 @@ enter = ["actions:switch", "quit"]
 
 [actions.switch]
 description = "Go to the agent's session and pane"
-command = "nu -n ($env.TELEVISION_CONFIG | path join cable agents.nu) switch {}"
+command = "nu -n ($env.TELEVISION_CONFIG | path join cable agents.nu) switch '{split:|:1}' '{split:|:-1}'"
 shell = "nu"
 mode = "fork"
