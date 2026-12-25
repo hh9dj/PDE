@@ -24,6 +24,8 @@
       ./wayscriber
       ./xdg
       ./zathura
+      ./nh
+      ./zsh
     ];
 
     home = {

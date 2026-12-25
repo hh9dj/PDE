@@ -19,7 +19,6 @@
     package = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.pi;
     extraPackages = with pkgs; [
       nodejs
-      rtk
     ];
     settings = {
       defaultProvider = "deepseek";

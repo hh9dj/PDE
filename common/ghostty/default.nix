@@ -20,7 +20,6 @@
       cursor-style = lib.mkDefault "block";
       cursor-style-blink = lib.mkDefault false;
       shell-integration-features = lib.mkDefault "no-cursor";
-      macos-option-as-alt = lib.mkDefault true;
       scrollbar = lib.mkDefault "never";
       scrollback-limit = lib.mkDefault 10000;
       confirm-close-surface = lib.mkDefault false;

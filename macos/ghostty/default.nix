@@ -7,6 +7,7 @@
     settings = {
       font-size = 20;
       window-decoration = true;
+      macos-option-as-alt = true;
     };
   };
 }

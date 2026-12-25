@@ -1,9 +1,4 @@
 {
-  pkgs,
-  ...
-}:
-
-{
   imports = [
     ../common/home.nix
   ];
@@ -12,6 +7,8 @@
     imports = [
       ./aerospace
       ./ghostty
+      ./glow
+      ./nh
       ./sketchybar
       ./zsh
     ];

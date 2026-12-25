@@ -1,5 +1,5 @@
 {
-  description = "khalil's PDE - NixOS + macOS workstation configs";
+  description = "khalil's PDE - NixOS + macOS + WSL workstation configs";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -74,6 +74,15 @@
           home-manager.darwinModules.home-manager
           ./macos/home.nix
         ];
+      };
+
+      homeConfigurations.khalil = home-manager.lib.homeManagerConfiguration {
+        pkgs = import nixpkgs {
+          system = "x86_64-linux";
+          config.allowUnfree = true;
+        };
+        modules = [ ./wsl/home.nix ];
+        extraSpecialArgs = { inherit inputs; };
       };
     };
 }

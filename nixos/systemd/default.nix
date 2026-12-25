@@ -1,3 +1,4 @@
+{ config, ... }:
 {
   systemd.user.sessionVariables = {
     XDG_SESSION_TYPE = "wayland";
@@ -9,6 +10,6 @@
     MOZ_ENABLE_WAYLAND = 1;
     OZONE_PLATFORM = "wayland";
     ELECTRON_OZONE_PLATFORM_HINT = "auto";
-    EDITOR = "nvim";
+    EDITOR = config.home.sessionVariables.EDITOR;
   };
 }

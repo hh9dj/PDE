@@ -62,9 +62,6 @@ in
       ];
       mimeType = editorMimeTypes;
     };
-    mime = {
-      enable = true;
-    };
     mimeApps = {
       enable = true;
       defaultApplications = {
