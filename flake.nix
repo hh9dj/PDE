@@ -77,10 +77,7 @@
       };
 
       homeConfigurations.khalil = home-manager.lib.homeManagerConfiguration {
-        pkgs = import nixpkgs {
-          system = "x86_64-linux";
-          config.allowUnfree = true;
-        };
+        pkgs = nixpkgs.legacyPackages.x86_64-linux;
         modules = [ ./wsl/home.nix ];
         extraSpecialArgs = { inherit inputs; };
       };

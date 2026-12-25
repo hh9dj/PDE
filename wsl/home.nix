@@ -5,7 +5,6 @@
     ./nh
     ./zsh
 
-    ../common/ai-harness
     ../common/devenv
     ../common/direnv
     ../common/fastfetch
@@ -19,7 +18,6 @@
     ../common/taskwarrior
     ../common/television
     ../common/tmux
-    ../common/workmux
     ../common/yazi
     ../common/zellij
   ];
@@ -29,14 +27,12 @@
     homeDirectory = "/home/khalil";
     stateVersion = "26.05";
 
-    # WSLg (XWayland + Wayland): nvim unnamedplus, yazi wl-copy, tv, pi-agent.
     packages = with pkgs; [
       wl-clipboard
       xclip
     ];
   };
 
-  # Standalone home-manager on a foreign (Ubuntu) distro.
   targets.genericLinux.enable = true;
 
   programs.home-manager.enable = true;
