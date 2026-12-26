@@ -7,5 +7,8 @@
     { "command": "suggest.accept", "key": "ctrl+y" },
     { "command": "input.newline", "key": "shift+enter" },
     { "command": "input.openExternalEditor", "key": "ctrl+e" },
-    { "command": "-cursor.end", "key": "ctrl+e" }
+    { "command": "-cursor.end", "key": "ctrl+e" },
+    { "command": "scroll.pageUp", "key": "ctrl+alt+u" },
+    { "command": "scroll.pageDown", "key": "ctrl+alt+d" },
+    { "command": "scroll.end", "key": "ctrl+g" }
 ]

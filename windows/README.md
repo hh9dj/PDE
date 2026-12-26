@@ -58,4 +58,4 @@ Update: `pde-pull`, then `setup all`.
 - `~\.config`: yazi, yasb, zellij, starship, git, television, bat, ripgrep, nvim, mise (`conf.d`), zig wrapper.
 - Tool default (no XDG support or company managed): alacritty `%APPDATA%`, worktrunk `%APPDATA%`, glazewm `~\.glzr`, gemini `~\.gemini`, Flow Launcher, nu `~\.config\nushell`.
 
-Shared with NixOS (source in `common/`): `nvim`, `yazi`, `zellij` (config), `television` (config and cable), `gemini` (instructions and skills).
+Shared with NixOS (source in `common/`): `nvim`, `yazi`, `zellij` (config), `television` (config and cable), `gemini` (instructions, skills, settings, and keybindings).

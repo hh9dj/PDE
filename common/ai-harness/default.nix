@@ -6,6 +6,7 @@ in
   imports = [
     ./antigravity
     ./claude
+    ./gemini
     ./pi-agent
   ];
 
@@ -17,9 +18,14 @@ in
 
     file = {
       ".claude/CLAUDE.md".source = ./AGENTS.md;
+      ".gemini/GEMINI.md".source = ./AGENTS.md;
       "${piDir}/AGENTS.md".source = ./AGENTS.md;
 
       ".claude/skills" = {
+        source = ./skills;
+        recursive = true;
+      };
+      ".gemini/skills" = {
         source = ./skills;
         recursive = true;
       };

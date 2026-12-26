@@ -7,10 +7,6 @@
       source = ./agents;
       recursive = true;
     };
-    ".claude/commands" = {
-      source = ./commands;
-      recursive = true;
-    };
   };
 
   programs.claude-code = {

@@ -31,10 +31,10 @@ def save-json [path: string, data: any, old: any, label: string, dry_run: bool] 
 def main [--gemini-dir: string, --dry-run] {
     $env.PDE_DRY_RUN = $dry_run
     let gemini_dir = $gemini_dir | default ($nu.home-dir | path join .gemini)
-    let shared = $here | path join .. .. common ai-harness    # AGENTS.md and skills shared with NixOS
+    let shared = $here | path join .. .. common ai-harness    # AGENTS.md, skills, settings and keybindings shared with NixOS
 
     # settings.json: theme and editor only (values from settings.json), hooks cleanup, mcpServers
-    let want = open ($here | path join settings.json)
+    let want = open ($shared | path join gemini settings.json)
     let settings_path = $gemini_dir | path join settings.json
     let settings = read-json $settings_path {}
 
@@ -66,7 +66,7 @@ def main [--gemini-dir: string, --dry-run] {
     # keybindings.json: add missing entries
     let kb_path = $gemini_dir | path join keybindings.json
     let existing = read-json $kb_path []
-    let wanted = open ($here | path join keybindings.json)
+    let wanted = open ($shared | path join gemini keybindings.json)
     let sig = {|entry| $"($entry.command? | default '')|($entry.key? | default '')" }
     # Entries an earlier version of this script added (key list instead of one key) and that are no longer wanted
     let kept = $existing | where {|entry| not ($entry.command? in [nav.dialog.down nav.dialog.up] and ($entry.keys? != null)) }
