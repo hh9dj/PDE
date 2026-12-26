@@ -1,6 +1,7 @@
 { pkgs, ... }:
 {
   imports = [
+    ./cliphist
     ./git
     ./nh
     ./starship
