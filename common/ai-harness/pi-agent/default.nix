@@ -21,8 +21,8 @@
       nodejs
     ];
     settings = {
-      defaultProvider = "deepseek";
-      defaultModel = "deepseek-v4-pro";
+      defaultProvider = "openrouter";
+      defaultModel = "deepseek/deepseek-v4.1-flash-1214";
       defaultThinkingLevel = "high";
       defaultTools = [ "+codemode" ];
       tuiMode = "fullscreen";
