@@ -87,14 +87,14 @@ return {
     },
     -- Keymaps (set to false to disable all keymaps)
     keymaps = {
-      clear = "<leader>rx",
-      add_comment = "<leader>rc",
+      add_comment = "<leader>ra",
+      show_comment = "<leader>rs",
+      delete_comment = "<leader>rd",
+      clear = "<leader>rc",
+      copy = "<leader>ry",
       preview = "<leader>rp",
       save = "<leader>rw",
-      copy = "<leader>ry",
-      show_comment = "<leader>rs",
       list_comments = "<leader>rl",
-      delete_comment = "<leader>rd",
     },
   },
 }
