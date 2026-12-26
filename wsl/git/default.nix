@@ -7,9 +7,9 @@
     gh.enable = true;
     git = {
       enable = true;
-      includes = {
-        path = "~/.gitconfig-local.inc";
-      };
+      includes = [
+        { path = "~/.gitconfig-local.inc"; }
+      ];
       settings = {
         user = {
           name = "khalil hadji";
