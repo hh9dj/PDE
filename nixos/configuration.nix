@@ -18,7 +18,10 @@
     hyprland.enable = true;
     nix-ld.enable = true;
     localsend.enable = true;
-    zsh.enable = true;
+    zsh = {
+      enable = true;
+      enableGlobalCompInit = false;
+    };
     nh = {
       enable = true;
       clean = {

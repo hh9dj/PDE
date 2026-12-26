@@ -18,6 +18,7 @@
       enableGitIntegration = true;
       options = {
         navigate = true;
+        syntax-theme = "Catppuccin Latte";
         side-by-side = true;
       };
     };

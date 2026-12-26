@@ -20,3 +20,5 @@ select-word-style bash
 if [[ -n $SSH_CONNECTION ]]; then
     export EDITOR="vim"
 fi
+
+[[ -r $HOME/local.zsh ]] && source $HOME/local.zsh
