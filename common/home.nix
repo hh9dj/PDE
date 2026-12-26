@@ -37,6 +37,7 @@
         ./workmux
         ./yazi
         ./zellij
+        ./zmk-studio
         ./zsh
       ];
 
