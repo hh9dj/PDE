@@ -3,6 +3,7 @@
   imports = [
     ./git
     ./nh
+    ./starship
     ./zsh
 
     ../common/devenv
