@@ -24,6 +24,13 @@ curl -sSf -L https://install.lix.systems/lix | sh -s -- install
 
 ```ini
 experimental-features = nix-command flakes
+ssl-cert-file = /etc/ssl/certs/ca-certificates.crt
+```
+
+reload nix-daemon
+
+```bash
+sudo systemctl restart nix-daemon
 ```
 
 Check that it is active:

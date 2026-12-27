@@ -1,7 +1,7 @@
 { pkgs, ... }:
 {
   imports = [
-    ./cliphist
+    ./devtools
     ./git
     ./mise
     ./nh

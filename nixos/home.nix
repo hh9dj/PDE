@@ -12,7 +12,6 @@
     imports = [
       ./voxtype
       ./assets
-      ./cliphist
       ./fuzzel
       ./gtk
       ./hyprland

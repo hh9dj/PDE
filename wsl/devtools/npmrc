@@ -1,0 +1,5 @@
+registry=""
+authToken=""
+cafile=/etc/ssl/certs/ca-certificates.crt
+strict-ssl=true
+prefix=/home/khalil/.local/npm
