@@ -5,7 +5,7 @@
 }:
 let
   # Shared with Windows (windows/television/setup.nu copies the same file).
-  shared = builtins.fromTOML (builtins.readFile ./config.toml);
+  shared = fromTOML (builtins.readFile ./config.toml);
   triggers = shared.shell_integration.channel_triggers;
 in
 {
