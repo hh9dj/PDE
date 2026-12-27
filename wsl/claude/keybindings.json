@@ -1,0 +1,31 @@
+{
+    "$schema": "https://www.schemastore.org/claude-code-keybindings.json",
+    "$docs": "https://code.claude.com/docs/en/keybindings",
+    "bindings": [
+        {
+            "context": "Chat",
+            "bindings": {
+                "ctrl+g": null,
+                "ctrl+s": null,
+                "ctrl+e": "chat:externalEditor",
+                "ctrl+l": "chat:modelPicker",
+                "ctrl+s r": "command:resume",
+                "shift+enter": "chat:newline"
+            }
+        },
+        {
+            "context": "Global",
+            "bindings": {
+                "ctrl+o": "app:toggleTranscript"
+            }
+        },
+        {
+            "context": "Scroll",
+            "bindings": {
+                "ctrl+g": "scroll:bottom",
+                "ctrl+alt+d": "scroll:pageDown",
+                "ctrl+alt+u": "scroll:pageUp"
+            }
+        }
+    ]
+}

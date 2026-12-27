@@ -35,6 +35,7 @@
         ./television
         ./tmux
         ./workmux
+        ./worktrunk
         ./yazi
         ./zellij
         ./zmk-studio

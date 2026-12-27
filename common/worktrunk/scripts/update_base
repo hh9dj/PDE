@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Arguments come from the worktrunk pre-switch hook template:
+#   1. Base branch worktree path (empty if that branch has no worktree)
+#   2. Base branch name (chosen by --base, or the default branch)
+base_worktree="${1:-}"
+base_branch="${2:-}"
+
+# Update remote-tracking refs and remove refs for deleted remote branches.
+# Continue switching if the network or remote is unavailable.
+git fetch --prune origin || true
+
+if [ -n "$base_worktree" ] && [ -d "$base_worktree" ]; then
+  # The base branch is checked out in a worktree.
+  # Pull with --ff-only so we never create a merge commit.
+  git -C "$base_worktree" pull --ff-only || true
+elif [ -n "$base_branch" ] &&
+  git show-ref --verify --quiet "refs/heads/${base_branch}"; then
+  # The base branch has no worktree. Update its local branch ref directly
+  # from the remote-tracking branch.
+  git fetch origin "${base_branch}:${base_branch}" || true
+fi

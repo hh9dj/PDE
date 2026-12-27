@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+branch="${1:-}"
+
+if [ -n "${TMUX:-}" ] && [ -n "${TMUX_PANE:-}" ] && [ -n "$branch" ]; then
+    window_id="$(tmux display-message -p -t "$TMUX_PANE" '#{window_id}')"
+    tmux rename-window -t "$window_id" "$branch"
+fi

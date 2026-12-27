@@ -22,6 +22,8 @@
     ../common/tmux
     ../common/yazi
     ../common/zellij
+    ../common/workmux
+    ../common/worktrunk
   ];
 
   home = {
@@ -30,6 +32,7 @@
     stateVersion = "26.05";
 
     packages = with pkgs; [
+      rtk
       wl-clipboard
       xclip
     ];

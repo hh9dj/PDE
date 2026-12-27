@@ -4,14 +4,45 @@
   config,
   ...
 }:
+let
+  piDir = config.programs.pi-coding-agent.configDir;
+  workmux = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.workmux;
+  worktrunk = pkgs.worktrunk;
+in
 {
   home.file = {
-    "${config.programs.pi-coding-agent.configDir}/zentui.json".source = ./agent/zentui.json;
-    "${config.programs.pi-coding-agent.configDir}/clipboard.json".text = builtins.toJSON {
+    "${piDir}/zentui.json".source = ./agent/zentui.json;
+    "${piDir}/clipboard.json".text = builtins.toJSON {
       enabled = true;
     };
-    "${config.programs.pi-coding-agent.configDir}/extensions/rtk.ts".source =
-      "${pkgs.rtk.src}/hooks/pi/rtk.ts";
+    "${piDir}/extensions/rtk.ts".source = "${pkgs.rtk.src}/hooks/pi/rtk.ts";
+    "${piDir}/extensions/workmux-status.ts".source =
+      "${workmux.src}/resources/pi/extensions/workmux-status.ts";
+
+    "${piDir}/skills/merge" = {
+      source = "${workmux.src}/skills/merge";
+      recursive = true;
+    };
+    "${piDir}/skills/open-pr" = {
+      source = "${workmux.src}/skills/open-pr";
+      recursive = true;
+    };
+    "${piDir}/skills/rebase" = {
+      source = "${workmux.src}/skills/rebase";
+      recursive = true;
+    };
+    "${piDir}/skills/workmux" = {
+      source = "${workmux.src}/skills/workmux";
+      recursive = true;
+    };
+    "${piDir}/skills/worktree" = {
+      source = "${workmux.src}/skills/worktree";
+      recursive = true;
+    };
+    "${piDir}/skills/worktrunk" = {
+      source = "${worktrunk.src}/skills/worktrunk";
+      recursive = true;
+    };
   };
 
   programs.pi-coding-agent = {

@@ -1,9 +1,0 @@
-{
-    "ui": {
-        "theme": "ANSI Light"
-    },
-    "general": {
-        "preferredEditor": "neovim"
-    },
-    "mcpServers": {}
-}

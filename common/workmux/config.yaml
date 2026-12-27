@@ -16,6 +16,9 @@ files:
     - .envrc
 dashboard:
   preview_size: 40
+notifications:
+  desktop: [waiting, done]
+  delay_seconds: 1
 sidebar:
   position: top
   layout: compact

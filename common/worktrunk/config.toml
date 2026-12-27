@@ -1,0 +1,28 @@
+skip-shell-integration-prompt = true
+skip-commit-generation-prompt = true
+
+[step.copy-ignored]
+exclude = [
+  "dist/",
+  "__pycache__/",
+  ".pytest_cache/",
+  ".ruff_cache/",
+  ".mypy_cache/",
+  ".venv/",
+  "node_modules/",
+]
+
+[[pre-switch]]
+update-base = "update_base {{ base_worktree_path | default('') }} {{ base | default(default_branch) }}"
+
+[[post-switch]]
+rename-window = "tmux_rename_window {{ branch }}"
+
+[[pre-start]]
+copy = "wt step copy-ignored"
+
+[[pre-start]]
+dependencies = "install_dependencies {{ repo }}"
+
+[[pre-start]]
+direnv = "direnv_setup"

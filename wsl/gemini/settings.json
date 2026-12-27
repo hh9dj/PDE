@@ -1,0 +1,72 @@
+{
+    "ui": {
+        "theme": "ANSI Light"
+    },
+    "general": {
+        "preferredEditor": "neovim"
+    },
+    "mcpServers": {},
+    "hooks": {
+        "SessionStart": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "workmux register-agent"
+                    }
+                ]
+            }
+        ],
+        "BeforeAgent": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "workmux set-window-status working"
+                    }
+                ]
+            }
+        ],
+        "Notification": [
+            {
+                "matcher": "ToolPermission",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "workmux set-window-status waiting"
+                    }
+                ]
+            }
+        ],
+        "AfterTool": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "workmux set-window-status working"
+                    }
+                ]
+            }
+        ],
+        "AfterAgent": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "workmux set-window-status done"
+                    }
+                ]
+            }
+        ],
+        "SessionEnd": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "workmux set-window-status done"
+                    }
+                ]
+            }
+        ]
+    }
+}
