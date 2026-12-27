@@ -1,0 +1,8 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+[settings]
+lockfile = true
+
+[tools."github:raine/workmux"]
+version = "0.1.290"
+asset_pattern = "workmux-linux-amd64.tar.gz"

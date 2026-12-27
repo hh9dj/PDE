@@ -3,6 +3,7 @@
   imports = [
     ./cliphist
     ./git
+    ./mise
     ./nh
     ./starship
     ./zsh
@@ -13,7 +14,6 @@
     ../common/glow
     ../common/jnv
     ../common/jqp
-    ../common/mise
     ../common/nvim
     ../common/starship
     ../common/tabiew
@@ -22,7 +22,7 @@
     ../common/tmux
     ../common/yazi
     ../common/zellij
-    ../common/workmux
+    ./workmux
     ../common/worktrunk
   ];
 

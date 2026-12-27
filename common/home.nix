@@ -24,7 +24,6 @@
         ./glow
         ./jnv
         ./jqp
-        ./mise
         ./nh
         ./nvim
         ./podman
