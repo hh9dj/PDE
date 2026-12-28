@@ -3,10 +3,25 @@
         "theme": "ANSI Light"
     },
     "general": {
-        "preferredEditor": "neovim"
+        "preferredEditor": "neovim",
+        "defaultApprovalMode": "auto_edit"
+    },
+    "model": {
+        "name": "gemini-3.8-flash"
     },
     "mcpServers": {},
     "hooks": {
+        "BeforeTool": [
+            {
+                "matcher": "run_shell_command",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "rtk hook gemini"
+                    }
+                ]
+            }
+        ],
         "SessionStart": [
             {
                 "hooks": [

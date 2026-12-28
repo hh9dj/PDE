@@ -2,6 +2,7 @@
 {
   imports = [
     ./devtools
+    ./gemini
     ./git
     ./mise
     ./nh
@@ -35,8 +36,12 @@
       rtk
       wl-clipboard
       xclip
+      nerd-fonts.jetbrains-mono
     ];
+
   };
+
+  fonts.fontconfig.enable = true;
 
   targets.genericLinux.enable = true;
 

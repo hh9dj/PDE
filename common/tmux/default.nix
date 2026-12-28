@@ -25,6 +25,9 @@
     };
   };
 
-  xdg.configFile."tmuxp".source = ./sessions;
+  xdg.configFile."tmuxp" = {
+    source = ./sessions;
+    recursive = true;
+  };
 
 }

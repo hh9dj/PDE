@@ -3,6 +3,9 @@
 [settings]
 lockfile = true
 
+[tools]
+node = "22.22.1"
+
 [tools."github:raine/workmux"]
 version = "0.1.290"
 asset_pattern = "workmux-linux-amd64.tar.gz"

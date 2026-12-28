@@ -11,6 +11,7 @@ export no_proxy="$NO_PROXY"
 export SSL_CERT_FILE="/etc/ssl/certs/ca-certificates.crt"
 export NIX_SSL_CERT_FILE="$SSL_CERT_FILE"
 
+export NODE_NO_WARNINGS=1
 export NODE_USE_ENV_PROXY=1
 export NODE_USE_SYSTEM_CA=1
 

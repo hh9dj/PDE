@@ -1,9 +1,10 @@
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
-    nodejs
+    # nodejs
     pnpm
     uv
+    jq
     lazysql
     bottom
   ];
