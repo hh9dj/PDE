@@ -9,7 +9,7 @@ in
   programs.worktrunk = {
     enable = true;
     enableZshIntegration = true;
-    settings = builtins.fromTOML (builtins.readFile ./config.toml);
+    settings = fromTOML (builtins.readFile ./config.toml);
   };
 
   home.sessionPath = [ scriptsDir ];
