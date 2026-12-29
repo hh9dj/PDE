@@ -1,0 +1,28 @@
+# Ghostty config for Windows. Same terminal settings as windows/alacritty/alacritty.toml.
+# Installed to %LOCALAPPDATA%\ghostty\config.ghostty by "setup ghostty".
+theme = Catppuccin Latte
+
+font-family = JetBrainsMono Nerd Font
+font-style = Regular
+font-size = 16
+
+window-padding-x = 180
+window-padding-y = 90
+scrollback-limit = 10000
+
+term = xterm-256color
+command = nu
+
+cursor-style = block
+cursor-style-blink = false
+
+# Allow OSC52 clipboard copies from nvim/tmux inside WSL.
+clipboard-read = allow
+clipboard-write = allow
+
+# New tabs and windows inherit the current working directory.
+tab-inherit-working-directory = true
+window-inherit-working-directory = true
+
+keybind = alt+enter=csi:13;3u
+keybind = shift+enter=csi:13;2u

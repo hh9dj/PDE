@@ -1,9 +1,8 @@
-# nushell config. Replaces the old PowerShell profile (env vars, aliases, line editing, setup commands).
-# Init scripts (starship, zoxide, carapace, tv, wt, mise) are in autoload, written by "setup nushell".
-# Private settings (proxy): ~/.config/nushell/autoload/local.nu, template: windows/nushell/local.example.nu.
 $env.config.show_banner = false
 $env.config.buffer_editor = "nvim"
 $env.config.history.max_size = 5000
+# Kitty keyboard protocol: better key handling in Ghostty (also across WSL). Test in Alacritty before relying on it there.
+$env.config.use_kitty_protocol = true
 
 # ENV VARS
 # The PDE repo must be in $HOME\PDE (or set $env.PDE_DIR before nu starts).
@@ -18,6 +17,8 @@ load-env {
     RIPGREP_CONFIG_PATH: ($config_dir | path join ripgrep config)
     ZELLIJ_CONFIG_DIR: ($config_dir | path join zellij)
     TELEVISION_CONFIG: ($config_dir | path join television)
+    # wsl.exe writes UTF-8 instead of UTF-16 (fixes wsl --list and captured output).
+    WSL_UTF8: "1"
 }
 # C compiler for treesitter parsers (zig cc through a wrapper, see the nvim section of windows/README.md)
 let zig_cc = $config_dir | path join zig-cc zig-cc.cmd
@@ -63,6 +64,9 @@ alias gll = git log --oneline
 alias gp = git push
 alias gd = git diff
 alias gds = git diff --staged
+
+# WSL: start Ubuntu directly in the Linux home directory.
+alias ubuntu = wsl -d ubuntu-26.04 --cd '~'
 
 alias ls = eza
 alias ll = eza -l

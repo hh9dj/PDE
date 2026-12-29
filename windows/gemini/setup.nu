@@ -1,13 +1,3 @@
-# Merge the PDE gemini-cli settings into ~/.gemini WITHOUT replacing company config.
-# - settings.json: sets only ui.theme (built-in ANSI Light theme, follows the terminal palette) and
-#   general.preferredEditor (values from settings.json). All other keys stay.
-#   The custom theme of older PDE versions (ui.customThemes.CatppuccinLatte) is removed; company themes stay.
-#   Also adds the mcpServers of settings.json (nushell MCP server, needs nu in PATH). Other servers stay.
-#   Old PDE hook groups (zellij\attention.nu, old attention.ps1) are removed. Company hooks stay.
-# - keybindings.json: adds the entries of keybindings.json that are missing.
-# - GEMINI.md (from AGENTS.md) and skills/: copied from common/ai-harness (one folder per skill; other skills stay).
-# A backup (*.bak-<timestamp>) is written before any change. Run again after a company update resets files.
-# Usage: nu setup.nu [--gemini-dir <dir>] [--dry-run]
 use ../scripts/lib.nu *
 
 const here = path self .
@@ -31,10 +21,10 @@ def save-json [path: string, data: any, old: any, label: string, dry_run: bool] 
 def main [--gemini-dir: string, --dry-run] {
     $env.PDE_DRY_RUN = $dry_run
     let gemini_dir = $gemini_dir | default ($nu.home-dir | path join .gemini)
-    let shared = $here | path join .. .. common ai-harness    # AGENTS.md, skills, settings and keybindings shared with NixOS
+    let source = $here | path join .. .. wsl gemini    # instructions, skills, policies, settings and keybindings shared with WSL/NixOS
 
-    # settings.json: theme and editor only (values from settings.json), hooks cleanup, mcpServers
-    let want = open ($shared | path join gemini settings.json)
+    # settings.json: user preferences, hooks cleanup, mcpServers
+    let want = open ($source | path join settings.json)
     let settings_path = $gemini_dir | path join settings.json
     let settings = read-json $settings_path {}
 
@@ -45,7 +35,15 @@ def main [--gemini-dir: string, --dry-run] {
         $ui = $ui | upsert customThemes ($ui.customThemes | reject CatppuccinLatte)
     }
     let ui = $ui | upsert theme $want.ui.theme
-    let general = $settings | get -o general | default {} | upsert preferredEditor $want.general.preferredEditor
+    mut general = $settings | get -o general | default {} | upsert preferredEditor $want.general.preferredEditor
+    if ($want.general.defaultApprovalMode? | is-not-empty) {
+        $general = $general | upsert defaultApprovalMode $want.general.defaultApprovalMode
+    }
+    let model = if ($want.model?.name? | is-not-empty) {
+        $settings | get -o model | default {} | upsert name $want.model.name
+    } else {
+        $settings | get -o model
+    }
 
     # Remove old PDE hook groups (zellij tab notifications: attention.nu or the old attention.ps1). Company hooks stay.
     let is_pde = {|group| $group.hooks? | default [] | any {|hook| ($hook.command? | default "") =~ 'zellij[\\/]attention\.(nu|ps1)' } }
@@ -60,13 +58,14 @@ def main [--gemini-dir: string, --dry-run] {
     let mcp = $settings | get -o mcpServers | default {} | merge $want.mcpServers
 
     let new = $settings | upsert ui $ui | upsert general $general | upsert mcpServers $mcp
+    let new = if $model == null { $new } else { $new | upsert model $model }
     let new = if ($old_hooks | is-empty) { $new } else if ($hooks | is-empty) { $new | reject hooks } else { $new | upsert hooks $hooks }
-    save-json $settings_path $new $settings "settings.json (theme, preferredEditor, mcpServers, hooks cleanup)" $dry_run
+    save-json $settings_path $new $settings "settings.json (ui, general, model, mcpServers, hooks cleanup)" $dry_run
 
     # keybindings.json: add missing entries
     let kb_path = $gemini_dir | path join keybindings.json
     let existing = read-json $kb_path []
-    let wanted = open ($shared | path join gemini keybindings.json)
+    let wanted = open ($source | path join keybindings.json)
     let sig = {|entry| $"($entry.command? | default '')|($entry.key? | default '')" }
     # Entries an earlier version of this script added (key list instead of one key) and that are no longer wanted
     let kept = $existing | where {|entry| not ($entry.command? in [nav.dialog.down nav.dialog.up] and ($entry.keys? != null)) }
@@ -74,12 +73,15 @@ def main [--gemini-dir: string, --dry-run] {
     let keybindings = $kept | append ($wanted | where {|entry| (do $sig $entry) not-in $have })
     save-json $kb_path $keybindings $existing "keybindings.json" $dry_run
 
-    # GEMINI.md and skills/ (shared with NixOS in common/ai-harness).
-    install-pde-config ($shared | path join AGENTS.md) ($gemini_dir | path join GEMINI.md)
+    # GEMINI.md, policies/ and skills/ (shared with WSL/NixOS in wsl/gemini).
+    install-pde-config ($source | path join GEMINI.md) ($gemini_dir | path join GEMINI.md)
+    if ($source | path join policies | path exists) {
+        install-pde-config ($source | path join policies) ($gemini_dir | path join policies)
+    }
     # One folder per skill so company or other skills in ~/.gemini/skills stay put.
     # Backups go in $gemini_dir (not skills/) so gemini-cli does not load backup folders as skills.
     let stamp = timestamp
-    for skill in (ls ($shared | path join skills) | where type == dir | get name) {
+    for skill in (ls ($source | path join skills) | where type == dir | get name) {
         let name = $skill | path basename
         let target = $gemini_dir | path join skills $name
         if (same-content $skill $target) { print $"up to date  ($target)"; continue }

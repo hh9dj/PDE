@@ -1,5 +1,3 @@
-# Catppuccin Latte: the theme file is the alacritty-theme copy, the same file Home Manager imports
-# in common/alacritty. alacritty has no named themes, so the colors live in that file.
 [general]
 import = ["catppuccin_latte.toml"]
 
