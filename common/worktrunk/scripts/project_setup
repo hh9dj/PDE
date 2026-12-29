@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [ -f .envrc ] && command -v direnv >/dev/null 2>&1; then
+    direnv allow
+fi
+
+if [ -f pnpm-lock.yaml ] && command -v pnpm >/dev/null 2>&1; then
+    pnpm install --frozen-lockfile
+fi

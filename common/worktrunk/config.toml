@@ -12,14 +12,14 @@ exclude = [
   "node_modules/",
 ]
 
-# TODO: hooks lifecycle understanding
 [[pre-switch]]
 update-base = "update_base {{ base_worktree_path | default('') }} {{ base | default(default_branch) }}"
 
 [[post-switch]]
 rename-window = "tmux_rename_window {{ branch }}"
+
 [[pre-start]]
 copy = "wt step copy-ignored"
 
 [[pre-start]]
-direnv = "direnv_setup"
+direnv = "project_setup"
