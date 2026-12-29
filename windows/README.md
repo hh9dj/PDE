@@ -35,6 +35,8 @@ Update: `pde-pull`, then `setup all`.
 - gemini: run `setup gemini` again after a company update resets the files.
 - GlazeWM: start it once, then `setup glazewm` (`--ultrawide` for the ultrawide gaps).
 - Flow Launcher: start it once so `Settings.json` exists, then `setup flow-launcher`.
+- Terminals: Noctty is the main terminal on Windows (Ghostty core and config syntax, Windows nushell via `command = nu`). The config lives in `windows/ghostty/config.ghostty` and `setup ghostty` installs it to `%LOCALAPPDATA%\noctty\config.ghostty`. Alacritty is the simple fallback (no shell integration or configurable font fallback). From nu, `ubuntu` starts WSL in the Linux home; `WSL_UTF8=1` makes `wsl.exe` output UTF-8.
+- Fluent Search is installed by Scoop (`fluent-search`) as a desktop search alternative to Flow Launcher.
 
 ## Commands
 

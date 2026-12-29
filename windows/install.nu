@@ -1,9 +1,3 @@
-# Install the Windows PDE tools (user space, no administrator rights).
-# - Scoop: apps and fonts (list below).
-# - mise: the tools of mise\config.toml (nu, zellij, nvim, CLI tools, lazysql, worktrunk, nvim language servers and formatters).
-# Needs nu to start (see README: scoop install nu once). Windows PowerShell 5.1 (built in) only installs scoop itself.
-# Usage: nu install.nu [--skip-mise]
-# Safe to run again: installed apps are skipped. Configs are installed with "setup all" (see README.md).
 use scripts/lib.nu *
 
 const here = path self .
@@ -24,11 +18,14 @@ def main [--skip-mise] {
     for bucket in [extras nerd-fonts] {
         if $bucket not-in $buckets { scoop.cmd bucket add $bucket }
     }
+    # Noctty (Ghostty terminal core for Windows) is in a custom bucket.
+    if "noctty" not-in $buckets { scoop.cmd bucket add noctty https://github.com/amanthanvi/scoop-noctty }
 
     # Apps
     let apps = [
         # shell and terminal (nu itself comes from mise)
         alacritty
+        noctty
         JetBrainsMono-NF
 
         # CLI tools without a Windows build in mise (the others come from mise, see mise/config.toml)
@@ -41,6 +38,7 @@ def main [--skip-mise] {
         glazewm
         yasb
         flow-launcher
+        fluent-search
     ]
 
     let installed = scoop.cmd export | from json | get apps | each {|app| $app.Name? | default $app.name? }

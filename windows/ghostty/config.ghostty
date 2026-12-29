@@ -1,5 +1,3 @@
-# Ghostty config for Windows. Same terminal settings as windows/alacritty/alacritty.toml.
-# Installed to %LOCALAPPDATA%\ghostty\config.ghostty by "setup ghostty".
 theme = Catppuccin Latte
 
 font-family = JetBrainsMono Nerd Font
