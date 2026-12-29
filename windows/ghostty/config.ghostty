@@ -15,7 +15,9 @@ font-feature = -liga,-calt
 
 window-padding-x = 180
 window-padding-y = 80
-window-decoration = false
+window-decoration = none
+# Hide Noctty's tab strip (new tab button, tab list).
+window-show-tab-bar = never
 resize-overlay = never
 title = Ghostty
 maximize = false
