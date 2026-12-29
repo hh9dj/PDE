@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Show the pane border status line only in windows with more than one pane.
+# Run by the tmux window-layout-change hook with the window id as argument.
+window="${1:?missing window id}"
+
+panes=$(tmux display-message -p -t "$window" '#{window_panes}') || exit 0
+
+if [ "$panes" -gt 1 ]; then
+    tmux set-window-option -t "$window" pane-border-status top
+else
+    tmux set-window-option -t "$window" pane-border-status off
+fi

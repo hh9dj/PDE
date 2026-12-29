@@ -23,6 +23,10 @@
       source = ./scripts/direnv_prewarm;
       executable = true;
     };
+    "tmux/scripts/pane_border" = {
+      source = ./scripts/pane_border;
+      executable = true;
+    };
   };
 
   xdg.configFile."tmuxp" = {
