@@ -56,6 +56,12 @@ priority = 200
 
 [[rule]]
 toolName = "run_shell_command"
+commandPrefix = "python3"
+decision = "allow"
+priority = 200
+
+[[rule]]
+toolName = "run_shell_command"
 commandPrefix = "python"
 decision = "allow"
 priority = 200
