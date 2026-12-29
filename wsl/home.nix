@@ -34,6 +34,7 @@
 
     packages = with pkgs; [
       rtk
+      coreutils
       wl-clipboard
       xclip
       nerd-fonts.jetbrains-mono
