@@ -31,6 +31,7 @@ shell-integration-features = no-cursor
 
 term = xterm-256color
 command = nu
+inject-pwd = false
 
 # Allow OSC52 clipboard copies from nvim/tmux inside WSL.
 clipboard-read = allow

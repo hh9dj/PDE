@@ -126,12 +126,13 @@ keybindings:
 
   # 3. Launchers
   # alt+d (app launcher) is the Flow Launcher hotkey, set by flow-launcher/setup.nu.
-  - commands: ['shell-exec alacritty']
+  - commands: ['shell-exec noctty']
     bindings: ['alt+space']
   # Chrome is found through the Windows App Paths registry. If not, use the full path of chrome.exe.
   - commands: ['shell-exec chrome']
     bindings: ['alt+b']
-  - commands: ['shell-exec alacritty -e yazi']
+  # A forwarded -e is dropped by a running noctty instance. Force a new window.
+  - commands: ['shell-exec noctty --single-instance=false -e yazi']
     bindings: ['alt+e']
   - commands: ['shell-exec explorer']
     bindings: ['alt+shift+e']

@@ -15,7 +15,6 @@ nu $HOME\PDE\windows\install.nu    # scoop apps, then the mise tools (with the p
 
 `install.nu` is safe to re-run (`--skip-mise` skips the mise part). A failed app is listed at the end: check the proxy, run it again.
 
-Then the nu config, once by hand (the `setup` command is in `config.nu`). Open a new terminal (Alacritty starts nu) and run:
 
 ```nu
 nu -n ~/PDE/windows/nushell/setup.nu

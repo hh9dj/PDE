@@ -6,3 +6,5 @@ node_modules
 .plan
 .code-review
 wsl/tmux/sessions/
+.search/
+.geminiignore
