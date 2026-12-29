@@ -1,18 +1,34 @@
+# Ghostty-compatible config for Windows (Noctty, the Ghostty core for Windows).
+# Look matches common/ghostty/default.nix. Windows-specific: command, term, clipboard and WSL keys.
+# Installed to %LOCALAPPDATA%\noctty\config.ghostty by "setup ghostty".
 theme = Catppuccin Latte
 
 font-family = JetBrainsMono Nerd Font
-font-style = Regular
+font-style = Bold
+font-style-bold = true
+font-style-italic = false
+font-style-bold-italic = false
 font-size = 16
+font-thicken = true
+font-thicken-strength = 20
+font-feature = -liga,-calt
 
 window-padding-x = 180
-window-padding-y = 90
+window-padding-y = 80
+window-decoration = false
+resize-overlay = never
+title = Ghostty
+maximize = false
 scrollback-limit = 10000
-
-term = xterm-256color
-command = nu
+scrollbar = never
+confirm-close-surface = false
 
 cursor-style = block
 cursor-style-blink = false
+shell-integration-features = no-cursor
+
+term = xterm-256color
+command = nu
 
 # Allow OSC52 clipboard copies from nvim/tmux inside WSL.
 clipboard-read = allow
@@ -22,5 +38,6 @@ clipboard-write = allow
 tab-inherit-working-directory = true
 window-inherit-working-directory = true
 
+keybind = ctrl+enter=unbind
 keybind = alt+enter=csi:13;3u
 keybind = shift+enter=csi:13;2u
