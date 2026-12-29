@@ -1,13 +1,25 @@
 # WSL
 
+- List available distros: `wsl --list --online`
+- List installed distros: `wsl --list --verbose`
+- Install a distro: `wsl --install -d <DistroName>`
+- Set default distro: `wsl --set-default <DistroName>`
+- Shut down all distros (required after editing `/etc/wsl.conf`): `wsl --shutdown`
+
 ## Prerequisites
 
 - Ubuntu WSL2 instance, user `khalil`, home `/home/khalil`.
-- systemd enabled in `/etc/wsl.conf`:
+- Recommended `/etc/wsl.conf`:
 
 ```ini
 [boot]
 systemd=true
+
+[interop]
+appendWindowsPath=false
+
+[user]
+default=<user>
 ```
 
 Restart WSL from Windows after editing: `wsl --shutdown`.
