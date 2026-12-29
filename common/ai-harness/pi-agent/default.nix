@@ -58,6 +58,7 @@ in
       defaultTools = [ "+codemode" ];
       tuiMode = "fullscreen";
       packages = [
+        "npm:@curio-data/pi-intelli-search"
         "npm:@narumitw/pi-tool"
         "npm:pi-context-view"
         "npm:pi-zentui"
@@ -72,6 +73,18 @@ in
         }
       ];
       theme = "light";
+      "pi-intelli-search" = {
+        searchModel = {
+          provider = "openrouter";
+          model = "deepseek/deepseek-v4.1-flash-1214";
+        };
+        searchWebSearch = {
+          enabled = true;
+          engine = "perplexity";
+          maxResults = 8;
+          reasoning = "minimal";
+        };
+      };
     };
     keybindings = {
       "tui.select.up" = [
