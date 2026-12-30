@@ -78,6 +78,14 @@ in
           provider = "openrouter";
           model = "deepseek/deepseek-v4.1-flash-1214";
         };
+        extractModel = {
+          provider = "openrouter";
+          model = "deepseek/deepseek-v4.1-flash-1214";
+        };
+        collateModel = {
+          provider = "openrouter";
+          model = "deepseek/deepseek-v4.1-flash-1214";
+        };
         searchWebSearch = {
           enabled = true;
           engine = "perplexity";
