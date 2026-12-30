@@ -69,6 +69,7 @@ in
             "extensions/plan-mode/index.ts"
             "extensions/skeptic-agent/index.ts"
             "extensions/deepseek-tier/index.ts"
+            "extensions/openrouter-usage/index.ts"
           ];
         }
       ];
