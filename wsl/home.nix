@@ -6,6 +6,7 @@
     ./git
     ./mise
     ./nh
+    ./cache
     ./starship
     ./zsh
 
