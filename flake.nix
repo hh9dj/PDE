@@ -22,6 +22,10 @@
     };
     flake-utils.url = "github:numtide/flake-utils";
     llm-agents.url = "github:numtide/llm-agents.nix";
+    hints = {
+      url = "github:AlfredoSequeida/hints/stable";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -60,6 +64,7 @@
         modules = [
           ./nixos/configuration.nix
           inputs.disko.nixosModules.disko
+          inputs.hints.nixosModules.default
           musnix.nixosModules.musnix
           home-manager.nixosModules.home-manager
           ./nixos/home.nix

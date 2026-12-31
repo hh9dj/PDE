@@ -33,6 +33,10 @@
     };
   };
   services = {
+    hints = {
+      enable = true;
+      users = [ "khalil" ];
+    };
     avahi = {
       enable = true;
       nssmdns4 = true;

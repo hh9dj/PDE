@@ -21,6 +21,7 @@ hl.bind("SUPER + SPACE", hl.dsp.exec_cmd(vars.terminal), { description = "Open t
 hl.bind("SUPER + B", hl.dsp.exec_cmd(vars.browser), { description = "Open browser" })
 hl.bind("SUPER + E", hl.dsp.exec_cmd(vars.file_picker), { description = "Open file picker" })
 hl.bind("SUPER + SHIFT + E", hl.dsp.exec_cmd(vars.file_picker_alt), { description = "Open alternative file picker" })
+hl.bind("CTRL + M", hl.dsp.exec_cmd("hints"), { description = "Show hints on clickable elements" })
 
 -- 4. Session, screenshots, clipboard
 local session_toggle = vars.nctl .. "panel-toggle session"

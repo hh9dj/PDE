@@ -106,6 +106,27 @@
         "type": "github"
       }
     },
+    "hints": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798496329,
+        "narHash": "sha256-vry+E5gCMc8md2GUD64TL0tjOfrKNP3FrOOPLxcs9D4=",
+        "owner": "AlfredoSequeida",
+        "repo": "hints",
+        "rev": "117b706afdac0e55e064f8d87012af8630ffd866",
+        "type": "github"
+      },
+      "original": {
+        "owner": "AlfredoSequeida",
+        "ref": "stable",
+        "repo": "hints",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -243,6 +264,7 @@
       "inputs": {
         "disko": "disko",
         "flake-utils": "flake-utils",
+        "hints": "hints",
         "home-manager": "home-manager",
         "llm-agents": "llm-agents",
         "musnix": "musnix",
