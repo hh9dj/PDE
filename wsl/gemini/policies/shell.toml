@@ -95,3 +95,20 @@ priority = 200
 toolName = "read_file"
 decision = "allow"
 priority = 200
+
+[[rule]]
+toolName = "activate_skill"
+decision = "allow"
+priority = 100
+
+[[rule]]
+toolName = "*"
+mcpName = "mcp-jira-server"
+decision = "allow"
+priority = 200
+
+[[rule]]
+toolName = "*"
+mcpName = "mcp-confluence-server"
+decision = "allow"
+priority = 200
