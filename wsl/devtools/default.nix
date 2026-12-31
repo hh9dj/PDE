@@ -1,7 +1,7 @@
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
-    # nodejs
+    nodejs
     pnpm
     just
     uv

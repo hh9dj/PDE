@@ -4,7 +4,6 @@
     ./devtools
     ./gemini
     ./git
-    ./mise
     ./nh
     ./cache
     ./starship
