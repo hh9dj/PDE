@@ -36,6 +36,8 @@ curl -sSf -L https://install.lix.systems/lix | sh -s -- install
 ```ini
 experimental-features = nix-command flakes
 ssl-cert-file = /etc/ssl/certs/ca-certificates.crt
+substituters = https://cache.numtide.com https://cache.nixos.org/
+trusted-public-keys = niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g= cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
 ```
 
 reload nix-daemon

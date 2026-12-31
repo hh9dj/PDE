@@ -21,10 +21,10 @@
     ../common/taskwarrior
     ../common/television
     ../common/tmux
+    ../common/workmux
+    ../common/worktrunk
     ../common/yazi
     ../common/zellij
-    ./workmux
-    ../common/worktrunk
   ];
 
   home = {

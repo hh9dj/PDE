@@ -1,6 +1,10 @@
 { pkgs, ... }:
 
 {
+  imports = [
+    ../common/cache.nix
+  ];
+
   nixpkgs = {
     config = {
       allowUnfree = true;
